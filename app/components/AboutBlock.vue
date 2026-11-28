@@ -11,7 +11,7 @@ import { skills } from '~/data/site'
       </header>
 
       <figure v-reveal class="ab__photo">
-        <div class="tex-grain-img"><img src="/portrait.svg" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
+        <div class="tex-grain-img"><img :src="asset('/portrait.svg')" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
         <span class="ab__sticker label">The baker</span>
       </figure>
 

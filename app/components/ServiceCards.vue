@@ -36,7 +36,7 @@ onBeforeUnmount(() => clearTimeout(clear))
           <span class="svc__n display">{{ s.n }} /</span>
           <figure class="svc__cheese">
             <span class="svc__photo tex-grain-img">
-              <img :src="s.img" width="1200" height="1500" :alt="`${s.cheeseZh}起司（${s.title} 方案）`" loading="lazy" decoding="async">
+              <img :src="asset(s.img)" width="1200" height="1500" :alt="`${s.cheeseZh}起司（${s.title} 方案）`" loading="lazy" decoding="async">
             </span>
           </figure>
           <div class="svc__name">

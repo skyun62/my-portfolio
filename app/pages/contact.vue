@@ -25,7 +25,7 @@ async function copy() {
       <aside class="contact__direct">
         <!-- 照片：換成你的照片（工作室、本人或起司蛋糕都可以），放到 public/，改下面的 src -->
         <figure class="contact__photo tex-grain-img">
-          <img src="/contact-photo.svg" width="1200" height="1500" alt="設計師照片（請替換）" loading="lazy" decoding="async">
+          <img :src="asset('/contact-photo.svg')" width="1200" height="1500" alt="設計師照片（請替換）" loading="lazy" decoding="async">
           <figcaption class="contact__photo-cap">
             <span class="label">Say hi</span>
             <span class="zh">第一次聊聊，我們先一起看看起司在哪裡。</span>

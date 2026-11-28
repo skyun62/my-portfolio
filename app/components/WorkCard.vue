@@ -9,7 +9,7 @@ defineProps<{ work: Work; index: number; eager?: boolean }>()
     <NuxtLink :to="`/works/${work.slug}`" class="wk__link" data-cursor="VIEW">
       <div class="wk__media tex-grain-img" :style="{ aspectRatio: `${work.cover.w} / ${work.cover.h}` }">
         <img
-          :src="work.cover.src" :width="work.cover.w" :height="work.cover.h" :alt="work.cover.alt"
+          :src="asset(work.cover.src)" :width="work.cover.w" :height="work.cover.h" :alt="work.cover.alt"
           :loading="eager ? 'eager' : 'lazy'" decoding="async"
         >
         <span class="wk__view label" aria-hidden="true">View project →</span>

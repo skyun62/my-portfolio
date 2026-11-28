@@ -52,7 +52,7 @@ onBeforeUnmount(() => clearInterval(timer))
         <span :key="si" class="hg__piece" :class="{ 'hg__piece--photo': isPhoto(services[si]!.tile) }">
           <img
             class="hg__img" :class="{ 'hg__img--photo': isPhoto(services[si]!.tile) }"
-            :src="services[si]!.tile" alt="" width="600" height="600" decoding="async"
+            :src="asset(services[si]!.tile)" alt="" width="600" height="600" decoding="async"
           >
         </span>
       </Transition>

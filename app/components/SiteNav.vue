@@ -20,7 +20,7 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.style.over
   <header class="nav theme-dark" :class="{ 'is-open': open }">
     <div class="nav__bar wrap">
       <NuxtLink to="/" class="nav__brand" data-cursor="HOME">
-        <img src="/logo.svg" class="nav__logo" width="34" height="34" alt="" aria-hidden="true">{{ site.brand }}
+        <img :src="asset('/logo.svg')" class="nav__logo" width="34" height="34" alt="" aria-hidden="true">{{ site.brand }}
       </NuxtLink>
 
       <nav id="menu" class="nav__menu" aria-label="主要導覽">

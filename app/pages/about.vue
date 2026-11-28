@@ -26,7 +26,7 @@ const toolkit = [
 
     <section class="wrap about__story">
       <figure class="about__photo">
-        <div class="tex-grain-img"><img src="/portrait.svg" width="800" height="1000" alt="設計師照片（請替換）" fetchpriority="high"></div>
+        <div class="tex-grain-img"><img :src="asset('/portrait.svg')" width="800" height="1000" alt="設計師照片（請替換）" fetchpriority="high"></div>
         <figcaption class="label">Replace with your photo — 自然光、看得到臉就好</figcaption>
       </figure>
       <div class="about__text">

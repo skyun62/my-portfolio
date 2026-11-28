@@ -9,8 +9,8 @@ const pos = ref(50)
 <template>
   <figure class="cmp">
     <div class="cmp__stage tex-grain-img" :style="{ '--pos': pos + '%' }" data-cursor="DRAG">
-      <img :src="after.src" :width="after.w" :height="after.h" :alt="after.alt" loading="lazy" decoding="async">
-      <img class="cmp__before" :src="before.src" :width="before.w" :height="before.h" :alt="before.alt" loading="lazy" decoding="async">
+      <img :src="asset(after.src)" :width="after.w" :height="after.h" :alt="after.alt" loading="lazy" decoding="async">
+      <img class="cmp__before" :src="asset(before.src)" :width="before.w" :height="before.h" :alt="before.alt" loading="lazy" decoding="async">
       <span class="cmp__line" aria-hidden="true"><span>⟷</span></span>
       <span class="cmp__tag cmp__tag--l label">Wireframe</span>
       <span class="cmp__tag cmp__tag--r label">Final UI</span>

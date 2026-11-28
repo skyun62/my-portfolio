@@ -37,7 +37,7 @@ withDefaults(defineProps<{ no?: string }>(), { no: '' }) // 想顯示編號就�
 
       <!-- 一片小蛋糕：放你的蛋糕照片或插畫（public/cake.svg → 換成 cake.jpg 後改這裡） -->
       <figure class="ct__cake">
-        <span class="ct__cake-img tex-grain-img"><img src="/cake.svg" width="600" height="600" alt="一片起司蛋糕" loading="lazy" decoding="async"></span>
+        <span class="ct__cake-img tex-grain-img"><img :src="asset('/cake.svg')" width="600" height="600" alt="一片起司蛋糕" loading="lazy" decoding="async"></span>
         <figcaption>
           <span class="label">A slice before we start</span>
           <span class="zh">就算只有初步想法，也沒關係，先吃一小片蛋糕，來聊聊吧！</span>

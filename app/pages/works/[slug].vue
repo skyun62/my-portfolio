@@ -48,7 +48,7 @@ const chapters = [
     </div>
 
     <figure class="cs__cover tex-grain-img">
-      <img :src="work.cover.src" :width="work.cover.w" :height="work.cover.h" :alt="work.cover.alt" fetchpriority="high" decoding="async">
+      <img :src="asset(work.cover.src)" :width="work.cover.w" :height="work.cover.h" :alt="work.cover.alt" fetchpriority="high" decoding="async">
     </figure>
 
     <div class="wrap cs__body">
@@ -98,7 +98,7 @@ const chapters = [
               <p :class="{ 'ph-text': work.placeholder }">{{ p.text }}</p>
             </div>
             <figure v-reveal class="cs__fig">
-              <span class="cs__img tex-grain-img"><img :src="p.image.src" :width="p.image.w" :height="p.image.h" :alt="p.image.alt" loading="lazy" decoding="async"></span>
+              <span class="cs__img tex-grain-img"><img :src="asset(p.image.src)" :width="p.image.w" :height="p.image.h" :alt="p.image.alt" loading="lazy" decoding="async"></span>
               <figcaption v-if="p.image.caption" class="label">{{ p.image.caption }}</figcaption>
             </figure>
           </div>
@@ -115,7 +115,7 @@ const chapters = [
     <div class="wrap cs__wide">
       <CompareSlider :before="work.final.wire" :after="work.final.ui" />
       <figure v-reveal class="cs__fig cs__fig--detail">
-        <span class="cs__img tex-grain-img"><img :src="work.final.detail.src" :width="work.final.detail.w" :height="work.final.detail.h" :alt="work.final.detail.alt" loading="lazy" decoding="async"></span>
+        <span class="cs__img tex-grain-img"><img :src="asset(work.final.detail.src)" :width="work.final.detail.w" :height="work.final.detail.h" :alt="work.final.detail.alt" loading="lazy" decoding="async"></span>
         <figcaption v-if="work.final.detail.caption" class="label">{{ work.final.detail.caption }}</figcaption>
       </figure>
     </div>

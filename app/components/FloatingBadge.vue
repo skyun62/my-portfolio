@@ -25,7 +25,7 @@ watch(() => route.path, () => nextTick(onScroll))
       aria-label="Find your cheese — 聯絡我" data-cursor="SAY HI"
     >
       <span class="fb__spin">
-        <img src="/cheese-badge.svg" width="800" height="800" alt="" aria-hidden="true">
+        <img :src="asset('/cheese-badge.svg')" width="800" height="800" alt="" aria-hidden="true">
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <defs><path id="fb-ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
           <text><textPath href="#fb-ring">FIND YOUR CHEESE ✶ AVAILABLE FOR FREELANCE ✶</textPath></text>

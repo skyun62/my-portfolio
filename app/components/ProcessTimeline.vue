@@ -42,7 +42,7 @@ const steps = [
         <li v-for="(s, i) in steps" :key="s.n" v-reveal="i * 90" class="proc__step" :style="{ '--i': i }">
           <figure class="proc__cheese">
             <span class="proc__photo tex-grain-img" :class="{ 'proc__photo--fog': 'fog' in s && s.fog }">
-              <img :src="s.img" width="1200" height="1500" :alt="`${s.cheeseZh}（${s.t} 階段的起司照片）`" loading="lazy" decoding="async">
+              <img :src="asset(s.img)" width="1200" height="1500" :alt="`${s.cheeseZh}（${s.t} 階段的起司照片）`" loading="lazy" decoding="async">
               <span v-if="'fog' in s && s.fog" class="proc__mist" aria-hidden="true" />
             </span>
             <figcaption class="proc__tag label">{{ s.cheese }}</figcaption>

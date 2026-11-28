@@ -8,7 +8,7 @@
       </h2>
 
       <figure v-reveal="120" class="intro__img">
-        <div class="tex-grain-img"><img src="/portrait.svg" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
+        <div class="tex-grain-img"><img :src="asset('/portrait.svg')" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
         <figcaption class="label">Fig. 01 — Replace with your photo</figcaption>
       </figure>
 
