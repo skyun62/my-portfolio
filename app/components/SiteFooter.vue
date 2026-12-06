@@ -32,7 +32,7 @@ function toTop() {
         <div>
           <p class="label foot__k">Pages</p>
           <p class="foot__pages">
-            <NuxtLink to="/works">Works</NuxtLink>
+            <NuxtLink to="/works">Design Cases</NuxtLink>
             <NuxtLink to="/services">Services</NuxtLink>
             <NuxtLink to="/about">About</NuxtLink>
             <NuxtLink to="/contact">Contact</NuxtLink>

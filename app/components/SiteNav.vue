@@ -5,7 +5,7 @@ import { site } from '~/data/site'
 const route = useRoute()
 const open = ref(false)
 const links = [
-  { to: '/works', label: 'Works', n: '01' },
+  { to: '/works', label: 'Design Cases', n: '01' },
   { to: '/services', label: 'Services', n: '02' },
   { to: '/about', label: 'About', n: '03' },
   { to: '/contact', label: 'Contact', n: '04' }

@@ -1,8 +1,20 @@
 // ─────────────────────────────────────────────
-// 作品資料
-// 目前 4 筆都是「範本」：標題、文字與圖片都是佔位內容，請換成你的真實專案。
-// 圖片放在 public/works/<slug>/，換成同檔名的 .jpg / .png / .webp 後，改下面的副檔名即可。
-// 把 placeholder 改成 false，頁面上的「PLACEHOLDER」標記就會消失。
+// 作品資料（Design Cases）：共 6 筆，每一筆都有自己完整的內容
+//
+// 怎麼填：
+// - 只改引號 ' ' 裡面的字，引號、逗號、括號不要刪
+// - 每一筆的 slug 是網址（/works/case-01），只能用小寫英文、數字和「-」，6 筆不能重複
+//   改 slug 時，public/works/ 裡同名的資料夾也要一起改
+// - 圖片放在 public/works/<slug>/，換成 .jpg / .png 時，把該筆 img(...) 裡的 .svg 改掉
+//   img(slug, '檔名', 寬, 高, '圖片說明', '圖片下方的小字（可省略）')
+// - tags 只能用 'Website'、'App'、'UX Research'、'Redesign'
+// - 內容寫好後把 placeholder 改成 false，頁面上的「PLACEHOLDER」標記就會消失
+// - 這裡的順序就是網站上顯示的順序
+// - 文字要換行時，在想換行的地方打 \n（例如 '第一行\n第二行'），空一行就打 \n\n
+//   summary、overview、background、challenges、process 的 text、final 的 text 都可以這樣換行
+// - link 是 Year／Type／Duration 旁邊的按鈕：url 填完整網址（https:// 開頭），label 是按鈕上的字
+//   url 留空 '' 或整行刪掉，按鈕就不會出現
+// - detail（介面細節）可以放影片：把檔名換成 .mp4 或 .webm（例如 'detail.mp4'），會自動播放、靜音、循環
 // ─────────────────────────────────────────────
 export type Tag = 'Website' | 'App' | 'UX Research' | 'Redesign'
 
@@ -16,17 +28,17 @@ export interface Work {
   year: string
   role: string[]
   duration: string
+  link?: { label: string; url: string }
   tags: Tag[]
   summary: string
   cover: Img
+  detail: Img // 顯示在 Overview 前面
   overview: string
   background: string
   challenges: string[]
-  responsibilities: string[]
+  responsibilities?: string[] // 已不在頁面上顯示（My Role 區塊已移除）
   process: { step: string; title: string; text: string; image: Img }[]
-  final: { wire: Img; ui: Img; detail: Img; text: string }
-  reflection: string
-  outcome: string
+  final: { wire: Img; ui: Img; text: string }
 }
 
 export const tags: Tag[] = ['Website', 'App', 'UX Research', 'Redesign']
@@ -35,83 +47,368 @@ const img = (slug: string, file: string, w: number, h: number, alt: string, capt
   src: `/works/${slug}/${file}`, w, h, alt, caption
 })
 
-/** 範本專案：每個欄位的文字都是「該寫什麼」的提示 */
-function template(slug: string, base: {
-  title: string; type: string; tags: Tag[]; role: string[]; cover: [number, number]; hint: string
-}): Work {
-  return {
-    slug,
+export const works: Work[] = [
+  // ══ 第 1 筆 ══════════════════════════════════
+  {
+    // 基本資料
+    slug: 'case-01',
     placeholder: true,
-    title: base.title,
-    type: base.type,
+    title: 'Momento郵寄遊記',
+    type: 'Website Design',
     year: '2026',
-    role: base.role,
-    duration: '[專案時程，例如 6 週]',
-    tags: base.tags,
-    summary: `【一句話】${base.hint}`,
-    cover: img(slug, 'cover.svg', base.cover[0], base.cover[1], `${base.title} 封面示意圖`),
+    duration: '3個月',
+    link: { label: '查看網站', url: 'https://www.figma.com/proto/B6lDwWeRMmmC4qgdjlGxK2/%E9%83%B5%E5%AF%84?node-id=381-1109&t=BKfOetZHQs2dQV7P-1' },
+    tags: ['Website', 'Redesign'],
+    role: ['UX Research', 'Information Architecture', 'UI Design'],
+    summary: '一款讓外國旅客在台灣旅途中記錄旅程、生成專屬明信片並寄回家鄉的個人化旅行記憶服務。',
+    cover: img('case-01', 'momento.png', 1600, 1000, '台灣好行 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('case-01', 'moto.mp4', 1600, 1000, '介面細節', '故事最後，外國賓客還是買了佳德鳳梨酥，哈哈，看來吃的伴手禮還是外國人最！'),
+
+    // 01 專案概覽
+    overview: '',
+
+    // 02 背景
+    background: '在維運台灣好行網站的過程中，發現使用者在意遊程安排自由度、交通便利性、回憶獨特性。因此，我重新設計並改版，精準對應個人化旅行記憶服務。',
+
+    // 03 挑戰（可以增加或刪掉幾條）
+    challenges: [
+      '現有網站定位模糊，觀光性質與固定公車路線資訊混在一起',
+      '根據GA報告顯示，真實使用者為長者，最常使用的模組是公車時刻表，不過使用網頁查找公車實屬不易',
+      '網站功能包含多語系，維運過程中仰賴人力維護，外國旅客時常看見缺漏資訊'
+    ],
+
+    // 04 負責內容（可以增加或刪掉幾條）
+    responsibilities: [
+      '實際去到台灣好行展覽地點，觀察使用者在現場的行為，並進行訪談與問卷調查',
+      '將使用者的需求與痛點整理成資訊架構，並設計使用者流程與線框',
+    
+    ],
+
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Define',
+        title: '【架構】你怎麼整理資訊',
+        text: '設計重點原則為補足現有的客群需求，將TA重新定調為初次來訪的外國旅客，捨棄「客群兼容性」，將核心功能提取出來並放大優勢。\n將公車站點等功能與安排行程分開，設計思路分為桌機版本與手機版本。',
+        image: img('case-01', 'define.png', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+      },
+      {
+        step: 'Design',
+        title: '設計思路',
+        text: '導覽層：包含單個景點、遊記，並設計篩選功能；\n畫布層：將已儲存的物件排列組合成自己的行程；\n輸出回饋層：以分享作為目的，輸出檔案並分享',
+        image: img('case-01', 'thinkroad.png', 1600, 1000, '線框', '【圖片下方的說明】')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('case-01', 'before.png', 1600, 1000, '線框'),
+      ui: img('case-01', 'final.png', 1600, 1000, '完稿介面'),
+      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+    }
+  },
+
+  // ══ 第 2 筆 ══════════════════════════════════
+  {
+    // 基本資料
+    slug: 'mobile-app',
+    placeholder: true,
+    title: 'Mobile App',
+    type: 'Mobile Application',
+    year: '2026',
+    duration: '4個月',
+    tags: ['App', 'UX Research'],
+    role: ['User Flow', 'UI Design', 'Prototype'],
+    summary: '放一個 App 設計案例，說明使用者靠它完成了什麼任務。',
+    cover: img('mobile-app', 'cover.svg', 1200, 1500, 'Mobile App 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('mobile-app', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+
+    // 01 專案概覽
     overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
-    background: '【背景】客戶或產品原本的狀況是什麼？為什麼現在需要做這個專案？',
+
+    // 02 背景
+    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+
+    // 03 挑戰（可以增加或刪掉幾條）
     challenges: [
       '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
       '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
       '【挑戰 3】專案中最難做決定的地方。'
     ],
-    responsibilities: [
-      '【負責項目】例如：使用者訪談與研究整理',
-      '【負責項目】例如：資訊架構與使用者流程',
-      '【負責項目】例如：線框、UI 設計與原型',
-      '【合作對象】例如：與 1 位 PM、2 位工程師協作'
-    ],
-    process: [
-      { step: 'Discover', title: '【研究】你怎麼了解問題', text: '寫下你用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。', image: img(slug, 'research.svg', 1600, 1000, '研究整理示意圖', '替換成：訪談筆記、親和圖或研究摘要') },
-      { step: 'Define', title: '【架構】你怎麼整理資訊', text: '說明 Sitemap 或使用者流程的關鍵決定：什麼被放前面、什麼被拿掉，以及為什麼。', image: img(slug, 'architecture.svg', 1600, 1000, '資訊架構示意圖', '替換成：Sitemap 或 User Flow') },
-      { step: 'Design', title: '【線框】你怎麼驗證方向', text: '說明線框階段測試了什麼、根據回饋改了什麼。', image: img(slug, 'wireframe.svg', 1600, 1000, '線框示意圖', '替換成：低保真線框') }
-    ],
-    final: {
-      wire: img(slug, 'wireframe.svg', 1600, 1000, '線框'),
-      ui: img(slug, 'final.svg', 1600, 1000, '完稿介面'),
-      detail: img(slug, 'detail.svg', 1600, 1000, '介面細節示意圖', '替換成：關鍵畫面或元件細節'),
-      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
-    },
-    reflection: '【反思】如果重來一次，你會做什麼不同的決定？這個專案讓你學到什麼？',
-    outcome: '【成果】寫下真實發生的結果：上線狀態、客戶回饋或可驗證的數據。沒有數據也沒關係，誠實描述即可。'
-  }
-}
 
-export const works: Work[] = [
-  template('website-redesign', {
-    title: 'Website Redesign',
-    type: 'Website Design',
-    tags: ['Website', 'Redesign'],
-    role: ['UX Research', 'Information Architecture', 'UI Design'],
-    cover: [1600, 1000],
-    hint: '放一個網站設計或改版案例，說明它讓誰更容易完成什麼事。'
-  }),
-  template('mobile-app', {
-    title: 'Mobile App',
-    type: 'Mobile Application',
-    tags: ['App', 'UX Research'],
-    role: ['User Flow', 'UI Design', 'Prototype'],
-    cover: [1200, 1500],
-    hint: '放一個 App 設計案例，說明使用者靠它完成了什麼任務。'
-  }),
-  template('web-app-dashboard', {
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Discover',
+        title: '【研究】你怎麼了解問題',
+        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
+        image: img('mobile-app', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+      },
+      {
+        step: 'Define',
+        title: '【架構】你怎麼整理資訊',
+        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
+        image: img('mobile-app', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+      },
+      {
+        step: 'Design',
+        title: '【線框】你怎麼驗證方向',
+        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
+        image: img('mobile-app', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('mobile-app', 'wireframe.svg', 1600, 1000, '線框'),
+      ui: img('mobile-app', 'final.svg', 1600, 1000, '完稿介面'),
+      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+    }
+  },
+
+  // ══ 第 3 筆 ══════════════════════════════════
+  {
+    // 基本資料
+    slug: 'web-app-dashboard',
+    placeholder: true,
     title: 'Web App Dashboard',
     type: 'Web Application',
+    year: '2026',
+    duration: '4個月',
     tags: ['App'],
     role: ['Information Architecture', 'UI Design', 'Design System'],
-    cover: [1500, 1000],
-    hint: '放一個後台、儀表板或 SaaS 介面案例。'
-  }),
-  template('ux-audit', {
+    summary: '放一個後台、儀表板或 SaaS 介面案例。',
+    cover: img('web-app-dashboard', 'cover.svg', 1500, 1000, 'Web App Dashboard 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('web-app-dashboard', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+
+    // 01 專案概覽
+    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+
+    // 02 背景
+    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+
+    // 03 挑戰（可以增加或刪掉幾條）
+    challenges: [
+      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
+      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
+      '【挑戰 3】專案中最難做決定的地方。'
+    ],
+
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Discover',
+        title: '【研究】你怎麼了解問題',
+        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
+        image: img('web-app-dashboard', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+      },
+      {
+        step: 'Define',
+        title: '【架構】你怎麼整理資訊',
+        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
+        image: img('web-app-dashboard', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+      },
+      {
+        step: 'Design',
+        title: '【線框】你怎麼驗證方向',
+        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
+        image: img('web-app-dashboard', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('web-app-dashboard', 'wireframe.svg', 1600, 1000, '線框'),
+      ui: img('web-app-dashboard', 'final.svg', 1600, 1000, '完稿介面'),
+      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+    }
+  },
+
+  // ══ 第 4 筆 ══════════════════════════════════
+  {
+    // 基本資料
+    slug: 'ux-audit',
+    placeholder: true,
     title: 'UX Audit',
     type: 'Product Optimization',
+    year: '2026',
+    duration: '4個月',
     tags: ['UX Research', 'Redesign'],
     role: ['Heuristic Review', 'Usability Testing', 'UX Improvement'],
-    cover: [1200, 1200],
-    hint: '放一個既有產品優化或體驗健檢案例。'
-  })
+    summary: '放一個既有產品優化或體驗健檢案例。',
+    cover: img('ux-audit', 'cover.svg', 1200, 1200, 'UX Audit 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('ux-audit', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+
+    // 01 專案概覽
+    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+
+    // 02 背景
+    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+
+    // 03 挑戰（可以增加或刪掉幾條）
+    challenges: [
+      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
+      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
+      '【挑戰 3】專案中最難做決定的地方。'
+    ],
+
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Discover',
+        title: '【研究】你怎麼了解問題',
+        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
+        image: img('ux-audit', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+      },
+      {
+        step: 'Define',
+        title: '【架構】你怎麼整理資訊',
+        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
+        image: img('ux-audit', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+      },
+      {
+        step: 'Design',
+        title: '【線框】你怎麼驗證方向',
+        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
+        image: img('ux-audit', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('ux-audit', 'wireframe.svg', 1600, 1000, '線框'),
+      ui: img('ux-audit', 'final.svg', 1600, 1000, '完稿介面'),
+      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+    }
+  },
+
+  // ══ 第 5 筆 ══════════════════════════════════
+  {
+    // 基本資料
+    slug: 'case-05',
+    placeholder: true,
+    title: '【案例 05 名稱】',
+    type: '【類型，例如 Website Design】',
+    year: '2026',
+    duration: '4個月',
+    tags: ['Website'],
+    role: ['【負責範圍 1】', '【負責範圍 2】'],
+    summary: '【用一句話說明這個案例】',
+    cover: img('case-05', 'cover.svg', 1600, 1000, '【案例 05 名稱】 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('case-05', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+
+    // 01 專案概覽
+    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+
+    // 02 背景
+    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+
+    // 03 挑戰（可以增加或刪掉幾條）
+    challenges: [
+      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
+      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
+      '【挑戰 3】專案中最難做決定的地方。'
+    ],
+
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Discover',
+        title: '【研究】你怎麼了解問題',
+        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
+        image: img('case-05', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+      },
+      {
+        step: 'Define',
+        title: '【架構】你怎麼整理資訊',
+        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
+        image: img('case-05', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+      },
+      {
+        step: 'Design',
+        title: '【線框】你怎麼驗證方向',
+        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
+        image: img('case-05', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('case-05', 'wireframe.svg', 1600, 1000, '線框'),
+      ui: img('case-05', 'final.svg', 1600, 1000, '完稿介面'),
+      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+    }
+  },
+
+  // ══ 第 6 筆 ══════════════════════════════════
+  {
+    // 基本資料
+    slug: 'case-06',
+    placeholder: true,
+    title: '【案例 06 名稱】',
+    type: '【類型，例如 Mobile Application】',
+    year: '2026',
+    duration: '4個月',
+    tags: ['App'],
+    role: ['【負責範圍 1】', '【負責範圍 2】'],
+    summary: '【用一句話說明這個案例】',
+    cover: img('case-06', 'cover.svg', 1200, 1500, '【案例 06 名稱】 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('case-06', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+
+    // 01 專案概覽
+    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+
+    // 02 背景
+    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+
+    // 03 挑戰（可以增加或刪掉幾條）
+    challenges: [
+      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
+      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
+      '【挑戰 3】專案中最難做決定的地方。'
+    ],
+
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Discover',
+        title: '【研究】你怎麼了解問題',
+        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
+        image: img('case-06', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+      },
+      {
+        step: 'Define',
+        title: '【架構】你怎麼整理資訊',
+        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
+        image: img('case-06', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+      },
+      {
+        step: 'Design',
+        title: '【線框】你怎麼驗證方向',
+        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
+        image: img('case-06', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('case-06', 'wireframe.svg', 1600, 1000, '線框'),
+      ui: img('case-06', 'final.svg', 1600, 1000, '完稿介面'),
+      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+    }
+  }
 ]
 
 export const getWork = (slug: string) => works.find((w) => w.slug === slug)

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { works, tags, type Tag } from '~/data/works'
 
-usePageSeo({ title: 'Works', description: '起司地圖：每個案例都是一段幫使用者找到起司的過程，包含網站、App、UX 研究與產品優化。' })
+usePageSeo({ title: 'Design Cases', description: '起司地圖：每個案例都是一段幫使用者找到起司的過程，包含網站、App、UX 研究與產品優化。' })
 
 const route = useRoute()
 const router = useRouter()
@@ -16,10 +16,10 @@ const pick = (t: Tag | 'All') => router.replace({ query: t === 'All' ? {} : { ta
 
 <template>
   <div class="works theme-dark tex-noise">
-    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Works' }]" kicker="The cheese map">
-      Works<span class="accent">.</span>
+    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Design Cases' }]">
+      Design Cases<span class="accent">.</span>
       <template #aside>
-        <p class="zh works__intro">每個案例都是一段找起司的過程：背景、挑戰、我的角色與設計過程。依類型篩選：</p>
+        <p class="zh works__intro"></p>
       </template>
     </PageHead>
 

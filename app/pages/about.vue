@@ -20,14 +20,14 @@ const toolkit = [
 
 <template>
   <div class="about theme-light">
-    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'About' }]" kicker="About the baker">
+    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'About' }]"">
       The human<br><span class="about__behind">behind<span class="accent">.</span></span>
     </PageHead>
 
     <section class="wrap about__story">
       <figure class="about__photo">
-        <div class="tex-grain-img"><img :src="asset('/portrait.svg')" width="800" height="1000" alt="設計師照片（請替換）" fetchpriority="high"></div>
-        <figcaption class="label">Replace with your photo — 自然光、看得到臉就好</figcaption>
+        <div class="tex-grain-img"><img :src="asset('/me.jpg')" width="800" height="1000" alt="設計師照片）" fetchpriority="high"></div>
+        <figcaption class="label">R</figcaption>
       </figure>
       <div class="about__text">
         <p class="about__pos">
@@ -39,11 +39,7 @@ const toolkit = [
           <p>很多時候，客戶與真正的使用者，不一定同一群人。</p>
           
         </div>
-        <ul class="about__facts">
-          <li><span class="display">PM</span><span class="label">Background</span></li>
-          <li><span class="display">UX</span><span class="label">Focus</span></li>
-          <li><span class="display">TW</span><span class="label">Based in {{ site.location }}</span></li>
-        </ul>
+
       </div>
     </section>
 

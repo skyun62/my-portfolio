@@ -25,59 +25,75 @@ export const mailto = (subject = 'Hello', body = '') =>
 export const services = [
   {
     n: '01',
-    title: 'UX Strategy',
-    items: ['使用者體驗研究UX Research', '資訊結構Information Architecture', '使用者流程User Flow', '線稿Wireframe'],
+    title: '01 Website Audit｜網站健檢與評估',
+    items: ['現況分析與問題診斷', '使用者體驗與介面檢視', '改善方案與優化建議'],
     note: '',
-    cheese: 'Emmental', cheeseZh: '艾曼塔', metaphor: '布滿孔洞的起司。先找出體驗裡的「洞」，再決定怎麼補。',
+    cheese: '盤點現有網站架構、使用體驗與視覺呈現，找出目前存在的問題與改善機會',
     img: '/hero-grid/cheese1.jpg',
     tile: '/hero-grid/cheese1.jpg', tone: '#EADBC4'
   },
   {
     n: '02',
-    title: 'Digital Design',
-    items: ['UI/UX Design', 'Website Design', 'Responsive Design', 'Interactive Prototype'],
+    title: '02 Discovery & Strategy｜需求探索與策略規劃',
+    items: ['需求訪談與資料蒐集', '品牌風格與視覺概念發想', '色彩、字體與設計主題定調', 'Moodboard 與視覺參考建立'],
     note: '',
-    cheese: 'Camembert', cheeseZh: '卡門貝爾', metaphor: '外皮細緻、內裡柔軟。好看的外表，也要有好用的內在。',
+    cheese: '透過需求訪談與前期調查，釐清品牌定位、目標客群與專案方向，建立清晰的設計策略。',
     img: '/hero-grid/cheese2.jpg',
     tile: '/hero-grid/cheese2.jpg', tone: '#D7C2A6'
   },
   {
     n: '03',
-    title: 'Product Experience',
-    items: ['Web Application', 'Mobile Application', 'Existing Product Optimization', 'UX Improvement'],
-    note: '從零打造新的 App，或讓已經上線的產品變得更好用。',
-    cheese: 'Cheddar', cheeseZh: '切達', metaphor: '百搭又耐放，越陳越香。打造能長期使用、持續變好的產品。',
+    title: '03 Design & Prototyping｜介面設計與原型製作',
+    items: ['資訊架構與 Wireframe', 'UI 介面與視覺設計', '互動流程與 Prototype', '設計提案與確認'],
+    note: '',
+    cheese: '將策略轉化為具體的視覺介面，從資訊架構到互動原型，逐步建立完整的網站體驗。',
     img: '/hero-grid/cheese3.jpg',
     tile: '/hero-grid/cheese3.jpg', tone: '#E2C3A6'
   },
   {
     n: '04',
-    title: 'UX Audit',
-    items: ['Heuristic Review', 'Usability Testing', 'User Journey Review', 'Improvement Report'],
-    note: '產品已經上線，但使用者卡關、轉換不如預期？先做一次體驗健檢，找出最該先改的地方。',
-    cheese: 'Gorgonzola', cheeseZh: '古岡左拉', metaphor: '藍紋是熟成留下的痕跡。順著紋路，找出使用者卡住的地方。',
+    title: '04 Development｜網站開發與建置',
+    items: ['前端介面開發', '響應式網站建置（RWD）', '互動功能與模組整合', '必要的第三方服務串接'],
+    note: '',
+    cheese: '將設計稿轉化為實際可運作的網站，確保視覺呈現、互動功能與跨裝置體驗的一致性。',
     img: '/hero-grid/cheese4.jpg',
     tile: '/hero-grid/cheese4.jpg', tone: '#CDB79A'
   },
   {
     n: '05',
-    title: 'Design System',
-    items: ['UI Kit', 'Component Library', 'Design Tokens', 'Usage Guidelines'],
-    note: '把零散的畫面整理成一套規則，讓團隊之後做新功能更快、更一致。',
-    cheese: 'Comté', cheeseZh: '康堤', metaphor: '熟成越久，結構越紮實。好的規範，讓產品越長越穩。',
+    title: '05 QA & Deployment｜品質測試與部署',
+    items: ['功能與模組測試', '跨瀏覽器與裝置相容性測試', '問題修正與效能檢查', '網域、主機設定與正式部署'],
+    note: '',
+    cheese: '進行網站功能與跨裝置測試，確認系統運作正常，完成正式環境部署與上線準備。',
     img: '/hero-grid/cheese5.jpg',
     tile: '/hero-grid/cheese5.jpg', tone: '#E8D6C6'
   },
   {
     n: '06',
-    title: 'Product Planning',
-    items: ['Requirement Analysis', 'Feature Prioritization', 'Product Spec', 'Design Handoff'],
-    note: '想法還很模糊？用 PM 的方式把需求拆清楚、排好優先順序，再開始設計。',
-    cheese: 'Valençay', cheeseZh: '瓦倫賽', metaphor: '灰色外皮包著潔白內裡。把模糊的想法，整理成清楚可執行的規格。',
+    title: 'Maintenance & Growth｜網站維運與優化',
+    items: ['網站定期維護與更新', '內容與功能調整', '使用數據觀察與持續優化'],
+    note: '',
+    cheese: '網站上線並非服務的終點，持續關注網站運作狀況，依照實際需求進行維護與優化。',
     img: '/hero-grid/cheese6.jpg',
     tile: '/hero-grid/cheese6.jpg', tone: '#D2BFA4'
   }
 ]
+
+// Contact 頁迷宮遊戲的老鼠圖片
+// 換圖：把圖片放到 public/maze/，再改下面的檔名
+// mouse        = 深色背景用（迷宮裡、開場與完成視窗）→ 淺色老鼠
+// mouseOnLight = 淺色背景用（送出後的慶祝視窗）→ 深色老鼠
+// 建議：去背 PNG / WebP / SVG、正方形、老鼠置中
+// faces：圖片裡老鼠面向哪邊（'left' / 'right' / 'front'），遊戲會讓牠面向移動的方向
+export const maze = {
+  mouse: '/maze/mouse-light.png',
+  mouseOnLight: '/maze/mouse-dark.png',
+  faces: 'left' as 'left' | 'right' | 'front'
+}
+
+// Contact 表單與迷宮遊戲共用的選項（改這裡，兩邊會一起變）
+export const timelines = ['盡快開始', '1 個月內', '1–3 個月內', '還在規劃']
+export const budgets = ['NT$10,000 以下', 'NT$10,000–50,000', 'NT$50,000 以上', '還不確定']
 
 export const skills = [
   'UX Research', 'UI Design', 'Figma', 'Information Architecture',

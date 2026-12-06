@@ -21,17 +21,20 @@ if (work.value) {
   usePageSeo({ title: 'Uncharted', description: '這一頁還沒被畫進地圖。' })
 }
 
+// detail 檔名是 .mp4 / .webm / .mov 時，改用影片播放
+const isVideo = (src: string) => /\.(mp4|webm|mov)$/i.test(src)
+
 const chapters = [
-  ['02', 'Overview'], ['03', 'Background & Challenges'], ['04', 'My Role'],
-  ['05', 'Design Process'], ['06', 'Final Interface'], ['07', 'Reflection & Outcome']
+  ['01', 'Overview'], ['02', 'Background & Challenges'],
+  ['03', 'Design Process'], ['04', 'Final Interface']
 ]
 </script>
 
 <template>
   <ExploreRoom v-if="!work" />
   <article v-else class="cs theme-light">
-    <!-- 01. Project Hero -->
-    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Works', to: '/works' }, { label: work.title }]" :kicker="`Case study ${String(idx + 1).padStart(2, '0')} — ${work.type}`">
+    <!-- Project Hero -->
+    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Design Cases', to: '/works' }, { label: work.title }]">
       {{ work.title }}<span class="accent">.</span>
       <template #aside>
         <span v-if="work.placeholder" class="ph-badge">Placeholder — 替換成你的真實專案</span>
@@ -42,8 +45,10 @@ const chapters = [
       <dl class="cs__meta">
         <div><dt class="label">Year</dt><dd>{{ work.year }}</dd></div>
         <div><dt class="label">Type</dt><dd>{{ work.type }}</dd></div>
-        <div><dt class="label">My role</dt><dd>{{ work.role.join(' / ') }}</dd></div>
         <div><dt class="label">Duration</dt><dd :class="{ 'ph-text': work.placeholder }">{{ work.duration }}</dd></div>
+        <div v-if="work.link?.url" class="cs__meta-link">
+          <a :href="work.link.url" target="_blank" rel="noopener" class="cs__link label" data-cursor="OPEN">{{ work.link.label || 'Visit' }} ↗</a>
+        </div>
       </dl>
     </div>
 
@@ -60,16 +65,25 @@ const chapters = [
       </nav>
 
       <div class="cs__main">
-        <!-- 02. Overview -->
-        <section id="c02" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">02</span>Overview</h2>
+        <!-- 介面細節（圖片或影片） -->
+        <figure v-reveal class="cs__fig cs__detail">
+          <span class="cs__img tex-grain-img">
+            <video v-if="isVideo(work.detail.src)" :src="asset(work.detail.src)" :width="work.detail.w" :height="work.detail.h" :aria-label="work.detail.alt" autoplay muted loop playsinline preload="metadata" />
+            <img v-else :src="asset(work.detail.src)" :width="work.detail.w" :height="work.detail.h" :alt="work.detail.alt" loading="lazy" decoding="async">
+          </span>
+          <figcaption v-if="work.detail.caption" class="label">{{ work.detail.caption }}</figcaption>
+        </figure>
+
+        <!-- 01. Overview -->
+        <section id="c01" class="cs__sec">
+          <h2 class="cs__h display"><span class="label">01</span>Overview</h2>
           <p class="cs__lead" :class="{ 'ph-text': work.placeholder }">{{ work.summary }}</p>
           <p :class="{ 'ph-text': work.placeholder }">{{ work.overview }}</p>
         </section>
 
-        <!-- 03. Background & Challenges -->
-        <section id="c03" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">03</span>Background &amp; Challenges</h2>
+        <!-- 02. Background & Challenges -->
+        <section id="c02" class="cs__sec">
+          <h2 class="cs__h display"><span class="label">02</span>Background &amp; Challenges</h2>
           <p :class="{ 'ph-text': work.placeholder }">{{ work.background }}</p>
           <ol class="cs__challenges">
             <li v-for="(c, i) in work.challenges" :key="i" v-reveal="i * 80">
@@ -79,18 +93,9 @@ const chapters = [
           </ol>
         </section>
 
-        <!-- 04. My Role -->
-        <section id="c04" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">04</span>My Role</h2>
-          <p class="cs__roles"><span v-for="r in work.role" :key="r" class="tag">{{ r }}</span></p>
-          <ul class="cs__resp">
-            <li v-for="(r, i) in work.responsibilities" :key="i" :class="{ 'ph-text': work.placeholder }">{{ r }}</li>
-          </ul>
-        </section>
-
-        <!-- 05. Design Process -->
-        <section id="c05" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">05</span>Design Process</h2>
+        <!-- 03. Design Process -->
+        <section id="c03" class="cs__sec">
+          <h2 class="cs__h display"><span class="label">03</span>Design Process</h2>
           <div v-for="(p, i) in work.process" :key="p.step" class="cs__step" :class="{ 'cs__step--flip': i % 2 }">
             <div class="cs__step-text">
               <p class="label cs__step-k">{{ String(i + 1).padStart(2, '0') }} / {{ p.step }}</p>
@@ -104,9 +109,9 @@ const chapters = [
           </div>
         </section>
 
-        <!-- 06. Final Interface -->
-        <section id="c06" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">06</span>Final Interface</h2>
+        <!-- 04. Final Interface -->
+        <section id="c04" class="cs__sec">
+          <h2 class="cs__h display"><span class="label">04</span>Final Interface</h2>
           <p :class="{ 'ph-text': work.placeholder }">{{ work.final.text }}</p>
         </section>
       </div>
@@ -114,30 +119,9 @@ const chapters = [
 
     <div class="wrap cs__wide">
       <CompareSlider :before="work.final.wire" :after="work.final.ui" />
-      <figure v-reveal class="cs__fig cs__fig--detail">
-        <span class="cs__img tex-grain-img"><img :src="asset(work.final.detail.src)" :width="work.final.detail.w" :height="work.final.detail.h" :alt="work.final.detail.alt" loading="lazy" decoding="async"></span>
-        <figcaption v-if="work.final.detail.caption" class="label">{{ work.final.detail.caption }}</figcaption>
-      </figure>
     </div>
 
-    <div class="wrap cs__body">
-      <div />
-      <div class="cs__main">
-        <!-- 07. Reflection & Outcome -->
-        <section id="c07" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">07</span>Reflection &amp; Outcome</h2>
-          <div class="cs__two">
-            <div>
-              <p class="label cs__k">Outcome</p>
-              <p :class="{ 'ph-text': work.placeholder }">{{ work.outcome }}</p>
-            </div>
-            <blockquote class="cs__quote" :class="{ 'ph-text': work.placeholder }">{{ work.reflection }}</blockquote>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- 08. Previous / Next -->
+    <!-- Previous / Next -->
     <nav class="wrap cs__pager" aria-label="上一個與下一個專案">
       <NuxtLink :to="`/works/${prev.slug}`" class="cs__pg" data-cursor="PREV">
         <span class="label">← Previous project</span>
@@ -154,11 +138,14 @@ const chapters = [
 </template>
 
 <style scoped>
-.cs__meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--bw) solid var(--c-fg); }
+.cs__meta { display: grid; grid-template-columns: repeat(3, 1fr) auto; border-top: var(--bw) solid var(--c-fg); }
 .cs__meta > div { padding: 16px 16px 20px 0; }
 .cs__meta > div + div { border-left: 1px solid var(--c-fg); padding-left: 16px; }
 .cs__meta dt { color: var(--c-muted); font-size: 11px; margin-bottom: 4px; }
 .cs__meta dd { font-weight: 700; }
+.cs__meta-link { display: flex; align-items: center; justify-content: flex-end; }
+.cs__link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: var(--bw) solid var(--c-fg); text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.cs__link:hover { background: var(--c-hover-bg); color: var(--c-hover-fg); }
 .cs__cover { border-top: var(--bw) solid var(--c-line); border-bottom: var(--bw) solid var(--c-line); background: var(--c-surface); }
 .cs__cover img { width: 100%; max-height: 82vh; object-fit: cover; }
 
@@ -172,25 +159,21 @@ const chapters = [
 .cs__sec { padding-top: 88px; display: grid; gap: 20px; scroll-margin-top: calc(var(--nav-h) + 16px); font-size: 18px; }
 .cs__h { display: flex; align-items: baseline; gap: 16px; font-size: clamp(26px, 2.8vw, 44px); border-bottom: var(--bw) solid var(--c-fg); padding-bottom: 14px; }
 .cs__h .label { color: var(--c-accent); font-size: 14px; font-family: var(--font-label); }
+/* 讓 works.ts 文字裡的 \n 顯示成換行 */
+.cs__sec p { white-space: pre-line; }
 .cs__lead { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; line-height: 1.35; }
 .cs__challenges { display: grid; gap: 0; border-top: 1px solid var(--c-fg); }
 .cs__challenges li { display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--c-fg); }
 .cs__cn { font-size: 40px; color: var(--c-accent); line-height: 1; }
-.cs__roles { display: flex; flex-wrap: wrap; gap: 8px; }
-.cs__roles .tag { font-size: 12px; padding: 6px 10px; }
-.cs__resp { display: grid; gap: 6px; }
-.cs__resp li::before { content: '→ '; color: var(--c-accent); font-weight: 700; }
 .cs__step { display: grid; gap: 20px; margin-top: 24px; }
 .cs__step-k { color: var(--c-accent); font-weight: 600; }
 .cs__step-t { font-size: 24px; font-weight: 800; }
 .cs__img { display: block; }
-.cs__fig img { width: 100%; border: var(--bw) solid var(--c-fg); }
+.cs__fig img, .cs__fig video { display: block; width: 100%; height: auto; border: var(--bw) solid var(--c-fg); }
 .cs__fig figcaption { margin-top: 8px; color: var(--c-muted); font-size: 11px; text-transform: none; }
 .cs__wide { display: grid; gap: 48px; padding-top: 56px; }
-.cs__fig--detail { width: 78%; margin-left: auto; }
+.cs__detail { padding-top: 88px; }
 .cs__two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-.cs__k { color: var(--c-muted); margin-bottom: 8px; }
-.cs__quote { font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; line-height: 1.45; border-left: 6px solid var(--c-accent); padding-left: 18px; }
 
 .cs__pager { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(96px, 12vw, 180px); margin-bottom: clamp(96px, 12vw, 180px); border-top: var(--bw) solid var(--c-fg); border-bottom: var(--bw) solid var(--c-fg); }
 .cs__pg { display: grid; gap: 10px; padding: 28px 24px 28px 0; text-decoration: none; transition: background 0.2s; }
@@ -203,11 +186,11 @@ const chapters = [
   .cs__meta { grid-template-columns: 1fr 1fr; }
   .cs__meta > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .cs__meta > div:nth-child(n + 3) { border-top: 1px solid var(--c-fg); }
+  .cs__meta-link { justify-content: flex-start; }
   .cs__body { grid-template-columns: 1fr; }
   .cs__toc { display: none; }
   .cs__main { grid-column: 1; }
   .cs__two { grid-template-columns: 1fr; }
-  .cs__fig--detail { width: 100%; }
   .cs__pager { grid-template-columns: 1fr; }
   .cs__pg--next { border-left: 0; border-top: var(--bw) solid var(--c-fg); padding-left: 0; }
   .cs__challenges li { grid-template-columns: 52px 1fr; }

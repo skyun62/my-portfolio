@@ -19,7 +19,7 @@ import { site } from '~/data/site'
       <div class="hero__side hero__in" style="--d: 320ms">
         
         <div class="hero__cta">
-          <NuxtLink to="/works" class="btn btn--accent">See the work <span aria-hidden="true">→</span></NuxtLink>
+          <NuxtLink to="/works" class="btn btn--accent">See design cases <span aria-hidden="true">→</span></NuxtLink>
           <NuxtLink to="/contact" class="btn btn--ghost">Find yours</NuxtLink>
         </div>
       </div>

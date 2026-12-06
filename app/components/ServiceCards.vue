@@ -2,8 +2,8 @@
 import { services } from '~/data/site'
 // head = false：不顯示區塊自己的標題（用在 Services 頁，標題改由 PageHead 顯示）
 withDefaults(defineProps<{ head?: boolean }>(), { head: true })
-// 實驗室索引式的服務清單（非三欄卡片）
-// 從首頁主視覺點起司格子時，網址會帶 #svc-01 這類錨點：捲到對應方案並短暫標示
+// 六個方案的卡片排版（內容在 app/data/site.ts 的 services）
+// 從首頁主視覺點起司格子時，網址會帶 #svc-01 這類錨點：捲到對應卡片並短暫標示
 const route = useRoute()
 const focused = ref('')
 let clear: ReturnType<typeof setTimeout> | undefined
@@ -17,6 +17,13 @@ function highlight(hash: string) {
 onMounted(() => highlight(route.hash))
 watch(() => route.hash, highlight)
 onBeforeUnmount(() => clearTimeout(clear))
+
+// 標題寫成「01 Website Audit｜網站健檢與評估」：
+// 卡片上去掉開頭的編號（編號另外顯示），再用「｜」拆成英文、中文兩行
+const cards = computed(() => services.map((s) => {
+  const [en, zh] = s.title.replace(/^\d+\s*/, '').split(/\s*[｜|]\s*/)
+  return { ...s, en: en ?? s.title, zh: zh ?? '' }
+}))
 </script>
 
 <template>
@@ -28,27 +35,29 @@ onBeforeUnmount(() => clearTimeout(clear))
         <p class="svc__note zh">六種起司，對應專案的六種狀況。<br>不確定要哪一塊？先聊聊，我陪你一起挑。</p>
       </header>
 
-      <ol class="svc__list">
+      <ol class="svc__grid">
         <li
-          v-for="(s, i) in services" :id="`svc-${s.n}`" :key="s.n" v-reveal="(i % 3) * 80"
-          class="svc__row" :class="{ 'is-target': focused === s.n }"
+          v-for="(s, i) in cards" :id="`svc-${s.n}`" :key="s.n" v-reveal="(i % 3) * 80"
+          class="card" :class="{ 'is-target': focused === s.n }"
         >
-          <span class="svc__n display">{{ s.n }} /</span>
-          <figure class="svc__cheese">
-            <span class="svc__photo tex-grain-img">
-              <img :src="asset(s.img)" width="1200" height="1500" :alt="`${s.cheeseZh}起司（${s.title} 方案）`" loading="lazy" decoding="async">
-            </span>
+          <figure class="card__media tex-grain-img">
+            <img :src="asset(s.img)" width="1200" height="900" :alt="`${s.en} 方案示意圖`" loading="lazy" decoding="async">
+            <span class="card__n display">{{ s.n }}</span>
           </figure>
-          <div class="svc__name">
-            <h3 class="svc__t display">{{ s.title }}</h3>
-            <p class="svc__cz"><span class="label">{{ s.cheese }}</span><span class="zh">{{ s.cheeseZh }} — {{ s.metaphor }}</span></p>
-          </div>
-          <ul class="svc__items">
-            <li v-for="it in s.items" :key="it">{{ it }}</li>
-          </ul>
-          <div class="svc__more">
-            <p class="zh">{{ s.note }}</p>
-            <NuxtLink :to="{ path: '/contact', query: { service: s.n } }" class="svc__go label">Start with this <span aria-hidden="true">→</span></NuxtLink>
+
+          <div class="card__body">
+            <header class="card__head">
+              <h3 class="card__t display">{{ s.en }}</h3>
+              <p v-if="s.zh" class="card__zh zh">{{ s.zh }}</p>
+            </header>
+            <p v-if="s.cheese" class="card__desc zh">{{ s.cheese }}</p>
+            <ul class="card__items">
+              <li v-for="it in s.items" :key="it">{{ it }}</li>
+            </ul>
+            <p v-if="s.note" class="card__note zh">{{ s.note }}</p>
+            <NuxtLink :to="{ path: '/contact', query: { service: s.n } }" class="card__go label">
+              Start with this <span aria-hidden="true">→</span>
+            </NuxtLink>
           </div>
         </li>
       </ol>
@@ -57,68 +66,72 @@ onBeforeUnmount(() => clearTimeout(clear))
 </template>
 
 <style scoped>
-.svc { }
 .svc__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: 72px; }
 .svc__head .sec-head__no { grid-column: 1 / -1; margin-bottom: 18px; }
 .svc__head .sec-title { grid-column: 1 / span 8; }
 .svc__do { display: inline-block; margin-left: 1.4em; }
 .svc__note { grid-column: 10 / span 3; color: var(--c-muted); font-size: 15px; border-top: 1px solid var(--c-rule); padding-top: 12px; }
-
 .svc--bare { padding-top: 0; }
-.svc__list { border-bottom: 1px solid var(--c-rule); }
-.svc__row {
-  position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
-  align-items: start; padding: 28px 0; border-top: 1px solid var(--c-rule);
-  transition: background 0.3s var(--ease), padding 0.3s var(--ease);
-}
-.svc__n { grid-column: 1 / span 1; font-size: clamp(20px, 2vw, 32px); color: var(--c-fg); transition: color 0.2s; }
-.svc__cheese { grid-column: 2 / span 2; margin: 0; }
-.svc__photo { display: block; aspect-ratio: 4 / 5; }
-.svc__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-.svc__row:hover .svc__photo img { transform: scale(1.05); }
-.svc__name { grid-column: 4 / span 3; display: grid; gap: 14px; align-content: start; }
-.svc__cz { display: grid; gap: 4px; font-size: 14px; color: var(--c-muted); border-left: 2px solid var(--c-accent); padding-left: 10px; }
-.svc__cz .label { color: var(--c-accent); }
-.svc__t {
-  font-size: clamp(20px, 2vw, 32px); line-height: 1;
-  transition: transform 0.35s var(--ease);
-}
-.svc__items { grid-column: 7 / span 3; display: grid; gap: 2px; font-weight: 500; padding-top: 6px; }
-.svc__items li::before { content: '— '; color: var(--c-muted); }
-.svc__more {
-  grid-column: 10 / span 3; display: grid; gap: 14px; padding-top: 6px;
-  opacity: 0; transform: translateX(-12px); transition: opacity 0.3s, transform 0.35s var(--ease);
-}
-.svc__more p { font-size: 15px; }
-.svc__go { justify-self: start; font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; color: var(--c-accent); }
-.svc__go:hover { color: var(--c-fg); }
 
-/* Hover：背景變色、標題位移、顯示說明 */
-.svc__row::before {
-  content: ''; position: absolute; left: 0; top: -1px; bottom: 0; width: 6px;
-  background: var(--c-accent); transform: scaleY(0); transform-origin: top; transition: transform 0.3s var(--ease);
-}
-.svc__row { scroll-margin-top: calc(var(--nav-h) + 24px); }
-.svc__row:hover, .svc__row:focus-within, .svc__row.is-target { padding-left: 28px; }
-.svc__row:hover::before, .svc__row:focus-within::before, .svc__row.is-target::before { transform: none; }
-.svc__row:hover .svc__n, .svc__row:focus-within .svc__n, .svc__row.is-target .svc__n { color: var(--c-accent); }
-.svc__row:hover .svc__t, .svc__row:focus-within .svc__t, .svc__row.is-target .svc__t { transform: translateX(18px); }
-.svc__row:hover .svc__more, .svc__row:focus-within .svc__more, .svc__row.is-target .svc__more { opacity: 1; transform: none; }
-/* 從主視覺點進來的方案：背景閃一下 */
-.svc__row.is-target { animation: svc-flash 2.6s var(--ease); }
-@keyframes svc-flash { 0%, 40% { background: rgba(255, 77, 0, 0.14); } 100% { background: transparent; } }
-@media (prefers-reduced-motion: reduce) { .svc__row.is-target { animation: none; background: rgba(255, 77, 0, 0.1); } }
+/* 卡片格線：電腦 3 欄、平板 2 欄、手機 1 欄 */
+.svc__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); list-style: none; margin: 0; padding: 0; }
 
-@media (hover: none), (max-width: 900px) {
-  .svc__more { opacity: 1; transform: none; }
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--c-surface); border: 1px solid var(--c-line-soft); border-radius: 18px; overflow: hidden;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  transition: transform 0.35s var(--ease), border-color 0.3s;
 }
+.card:hover, .card:focus-within, .card.is-target {
+  transform: translateY(-4px); border-color: var(--c-accent);
+  /* 陰影：想加回來可以寫 box-shadow: 4px 4px 0 var(--c-accent); */
+}
+
+.card__media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #2a2a2a; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.card:hover .card__media img, .card:focus-within .card__media img { transform: scale(1.06); }
+.card__n {
+  position: absolute; left: 10px; top: 10px; z-index: 1;
+  display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 9px; border-radius: 999px;
+  background: var(--c-bg); color: var(--c-fg); font-size: 14px; line-height: 1;
+  transition: background 0.25s, color 0.25s;
+}
+.card:hover .card__n, .card:focus-within .card__n, .card.is-target .card__n { background: var(--c-accent); color: var(--c-on-accent); }
+
+.card__body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; }
+.card__head { display: grid; gap: 4px; }
+.card__t { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.15; }
+.card__zh { color: var(--c-accent); font-weight: 700; font-size: 13px; }
+.card__desc { color: var(--c-muted); font-size: 13px; line-height: 1.6; }
+.card__items { display: grid; gap: 4px; padding: 10px 0 0; margin: 0; list-style: none; border-top: 1px solid var(--c-line-soft); font-size: 13px; font-weight: 500; }
+.card__items li { position: relative; padding-left: 15px; }
+.card__items li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 1px; background: var(--c-accent); transform: rotate(45deg); }
+.card__note { color: var(--c-muted); font-size: 13px; }
+.card__go {
+  margin-top: auto; align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: 11px;
+  border: 1.5px solid var(--c-line-soft); color: var(--c-fg); font-weight: 600; text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.card__go:hover, .card:hover .card__go { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
+
+/* 從主視覺點進來的方案：卡片閃一下 */
+.card.is-target { animation: svc-flash 2.6s var(--ease); }
+@keyframes svc-flash { 0%, 40% { background: rgba(255, 77, 0, 0.16); } 100% { background: var(--c-surface); } }
+
+@media (max-width: 1100px) { .svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .svc__head { grid-template-columns: 1fr; }
+  .svc__head { grid-template-columns: 1fr; margin-bottom: 40px; }
   .svc__head .sec-title, .svc__note { grid-column: 1; }
   .svc__note { margin-top: 24px; max-width: 28em; }
-  .svc__row { grid-template-columns: 1fr; gap: 12px; }
-  .svc__n, .svc__name, .svc__items, .svc__more, .svc__cheese { grid-column: 1; }
-  .svc__cheese { max-width: 220px; }
-  .svc__n { font-size: 20px; }
+}
+@media (max-width: 640px) {
+  .svc__grid { grid-template-columns: 1fr; }
+  .card__media { aspect-ratio: 2 / 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card__media img { transition: none; }
+  .card:hover, .card:focus-within, .card.is-target { transform: none; }
+  .card.is-target { animation: none; }
 }
 </style>

@@ -11,22 +11,16 @@ import { skills } from '~/data/site'
       </header>
 
       <figure v-reveal class="ab__photo">
-        <div class="tex-grain-img"><img :src="asset('/portrait.svg')" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
+        <div class="tex-grain-img"><img :src="asset('/me.jpg')" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
         <span class="ab__sticker label">The baker</span>
       </figure>
 
       <div class="ab__body">
         <p v-reveal class="ab__pos">
-          <strong>Find your cheese.</strong><br>
-          起司代表我們想追求的事物。與其停留在熟悉的地方等待，不如帶著好奇與勇氣，主動尋找下一個可能。
+          <strong>Find your cheese!</strong><br>
+          找到熱愛的、追求的
+          <br>每一個想法，都有機會成為獨一無二的作品。
         </p>
-        <p v-reveal="80" class="zh">做過 PM，最後選擇了 UX。我的 logo 是一塊頂著雲朵的起司蛋糕：起司是你想要的目標，雲朵是還沒成形的想法，而我的工作，就是把兩者烤成一塊真的吃得到的蛋糕。</p>
-        <div v-reveal="160">
-          <p class="label ab__k">Skills &amp; tools</p>
-          <ul class="ab__skills">
-            <li v-for="s in skills" :key="s" class="tag">{{ s }}</li>
-          </ul>
-        </div>
         <NuxtLink to="/about" class="link-arrow">Read the full story <span aria-hidden="true">→</span></NuxtLink>
       </div>
     </div>

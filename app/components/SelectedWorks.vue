@@ -70,12 +70,12 @@ onBeforeUnmount(() => {
     <div class="sel__sticky">
       <header class="wrap sel__head">
         <div>
-          <p class="sec-head__no label">Selected Works</p>
+          <p class="sec-head__no label">Selected Design Cases</p>
           <h2 id="sel-title" class="sec-title display">Cheese <span class="sel__indent">I've found<span class="accent">.</span></span></h2>
         </div>
         <div class="sel__aside">
           <p class="zh">每個案例都是一段找起司的過程：起司被搬到哪裡、路怎麼走、最後找到了什麼。</p>
-          <NuxtLink to="/works" class="link-arrow">All works <span aria-hidden="true">→</span></NuxtLink>
+          <NuxtLink to="/works" class="link-arrow">All design cases <span aria-hidden="true">→</span></NuxtLink>
         </div>
       </header>
 
@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
           <!-- 最後一張：看全部作品 -->
           <NuxtLink to="/works" class="sel__end" data-cursor="ALL">
             <span class="label">The cheese map</span>
-            <span class="sel__end-t display">See all<br>works <span aria-hidden="true">→</span></span>
+            <span class="sel__end-t display">See all<br>design cases <span aria-hidden="true">→</span></span>
           </NuxtLink>
         </div>
       </div>

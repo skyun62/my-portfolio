@@ -9,10 +9,10 @@ usePageSeo({
 
 <template>
   <div class="services theme-dark tex-noise">
-    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Services' }]" kicker="Services">
+    <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Services' }]">
       Pick your<br>cheese<span class="accent">.</span>
       <template #aside>
-        <p class="zh services__note">六種起司，對應專案的六種狀況。<br>不確定要哪一塊？先聊聊，我陪你一起挑。</p>
+        <p class="zh services__note"></p>
       </template>
     </PageHead>
     <ServiceCards :head="false" />

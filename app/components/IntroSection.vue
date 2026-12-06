@@ -8,14 +8,13 @@
       </h2>
 
       <figure v-reveal="120" class="intro__img">
-        <div class="tex-grain-img"><img :src="asset('/portrait.svg')" width="800" height="1000" alt="設計師照片（請替換）" loading="lazy" decoding="async"></div>
+        <div class="tex-grain-img"><img :src="asset('/me.jpg')" width="800" height="1000" alt="設計師照片" loading="lazy" decoding="async"></div>
         <figcaption class="label">Fig. 01 — Replace with your photo</figcaption>
       </figure>
 
       <div class="intro__text">
         <p v-reveal class="intro__lead">Markets change. Users change. What people wanted yesterday may not be where it is today.</p>
         <p v-reveal="80">I help teams notice the change early, follow the new path, and design the way to what people really want.</p>
-        <p v-reveal="160" class="zh intro__zh">我曾在資訊產業當 PM，看過不少產品抱著舊的起司不放：功能越做越多，使用者卻越走越遠。後來我選擇專心做 UX，因為設計就是陪人在迷宮裡找路。PM 經驗讓我懂商業目標、時程與工程限制，設計交出去就做得出來。</p>
         <NuxtLink to="/about" class="link-arrow">More about me <span aria-hidden="true">→</span></NuxtLink>
       </div>
     </div>
