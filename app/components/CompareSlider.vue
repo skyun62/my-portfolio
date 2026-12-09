@@ -61,10 +61,10 @@ const onKey = (e: KeyboardEvent) => {
       <img :src="asset(after.src)" :width="after.w" :height="after.h" :alt="after.alt" loading="lazy" decoding="async" draggable="false">
       <img class="cmp__before" :src="asset(before.src)" :width="before.w" :height="before.h" :alt="before.alt" loading="lazy" decoding="async" draggable="false">
       <span class="cmp__line" aria-hidden="true"><span>⟷</span></span>
-      <span class="cmp__tag cmp__tag--l label">Wireframe</span>
-      <span class="cmp__tag cmp__tag--r label">Final UI</span>
+      <span class="cmp__tag cmp__tag--l label">before</span>
+      <span class="cmp__tag cmp__tag--r label">after</span>
     </div>
-    <figcaption class="label cmp__cap">Drag to compare — 拖曳比較線框與完稿</figcaption>
+    <figcaption class="label cmp__cap">Drag to compare — 拖曳比較不同版本差異</figcaption>
   </figure>
 </template>
 

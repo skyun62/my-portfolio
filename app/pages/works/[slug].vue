@@ -37,7 +37,6 @@ const chapters = [
     <PageHead :crumbs="[{ label: 'Home', to: '/' }, { label: 'Design Cases', to: '/works' }, { label: work.title }]">
       {{ work.title }}<span class="accent">.</span>
       <template #aside>
-        <span v-if="work.placeholder" class="ph-badge">Placeholder — 替換成你的真實專案</span>
       </template>
     </PageHead>
 
@@ -76,14 +75,14 @@ const chapters = [
 
         <!-- 01. Overview -->
         <section id="c01" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">01</span>Overview</h2>
+          <h2 class="cs__h display"><span class="label"></span>Overview</h2>
           <p class="cs__lead" :class="{ 'ph-text': work.placeholder }">{{ work.summary }}</p>
           <p :class="{ 'ph-text': work.placeholder }">{{ work.overview }}</p>
         </section>
 
         <!-- 02. Background & Challenges -->
         <section id="c02" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">02</span>Background &amp; Challenges</h2>
+          <h2 class="cs__h display"><span class="label"></span>Background &amp; Challenges</h2>
           <p :class="{ 'ph-text': work.placeholder }">{{ work.background }}</p>
           <ol class="cs__challenges">
             <li v-for="(c, i) in work.challenges" :key="i" v-reveal="i * 80">
@@ -95,7 +94,7 @@ const chapters = [
 
         <!-- 03. Design Process -->
         <section id="c03" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">03</span>Design Process</h2>
+          <h2 class="cs__h display"><span class="label"></span>Design Process</h2>
           <div v-for="(p, i) in work.process" :key="p.step" class="cs__step" :class="{ 'cs__step--flip': i % 2 }">
             <div class="cs__step-text">
               <p class="label cs__step-k">{{ String(i + 1).padStart(2, '0') }} / {{ p.step }}</p>
@@ -111,7 +110,7 @@ const chapters = [
 
         <!-- 04. Final Interface -->
         <section id="c04" class="cs__sec">
-          <h2 class="cs__h display"><span class="label">04</span>Final Interface</h2>
+          <h2 class="cs__h display"><span class="label"></span>Final Interface</h2>
           <p :class="{ 'ph-text': work.placeholder }">{{ work.final.text }}</p>
         </section>
       </div>

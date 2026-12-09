@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { works, tags, type Tag } from '~/data/works'
 
-usePageSeo({ title: 'Design Cases', description: '起司地圖：每個案例都是一段幫使用者找到起司的過程，包含網站、App、UX 研究與產品優化。' })
+usePageSeo({ title: 'Design Cases', description: '每個案例都是一段創意的旅程' })
 
 const route = useRoute()
 const router = useRouter()

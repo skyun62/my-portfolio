@@ -64,7 +64,7 @@ export const works: Work[] = [
     cover: img('case-01', 'momento.png', 1600, 1000, '台灣好行 封面'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-01', 'moto.mp4', 1600, 1000, '介面細節', '故事最後，外國賓客還是買了佳德鳳梨酥，哈哈，看來吃的伴手禮還是外國人最！'),
+    detail: img('case-01', 'moto.mp4', 1600, 1000, '介面細節', '故事最後 外國賓客還是買了佳德鳳梨酥🍍看來美食還是外國人的台灣最愛！'),
 
     // 01 專案概覽
     overview: '',
@@ -90,14 +90,14 @@ export const works: Work[] = [
     process: [
       {
         step: 'Define',
-        title: '【架構】你怎麼整理資訊',
+        title: '捨棄客群兼融性，打造精準個人化旅程',
         text: '設計重點原則為補足現有的客群需求，將TA重新定調為初次來訪的外國旅客，捨棄「客群兼容性」，將核心功能提取出來並放大優勢。\n將公車站點等功能與安排行程分開，設計思路分為桌機版本與手機版本。',
-        image: img('case-01', 'define.png', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+        image: img('case-01', 'define.png', 1600, 1000, '資訊架構', '依照客群標籤 分層設計資訊架構')
       },
       {
         step: 'Design',
         title: '設計思路',
-        text: '導覽層：包含單個景點、遊記，並設計篩選功能；\n畫布層：將已儲存的物件排列組合成自己的行程；\n輸出回饋層：以分享作為目的，輸出檔案並分享',
+        text: '導覽層：包含單個景點、遊記，並設計篩選功能\n畫布層：將已儲存的物件排列組合成自己的行程\n輸出回饋層：以分享作為目的，輸出檔案並分享',
         image: img('case-01', 'thinkroad.png', 1600, 1000, '線框', '【圖片下方的說明】')
       }
     ],
@@ -106,67 +106,62 @@ export const works: Work[] = [
     final: {
       wire: img('case-01', 'before.png', 1600, 1000, '線框'),
       ui: img('case-01', 'final.png', 1600, 1000, '完稿介面'),
-      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+      text: '左側為原先的網站設計，右側為重新設計後的網站介面，以使用者的真實文字敘述作為核心依據，讓編排遊程變成一件期待又不怕踩雷的事。'
     }
   },
 
   // ══ 第 2 筆 ══════════════════════════════════
   {
     // 基本資料
-    slug: 'mobile-app',
+    slug: 'case-02',
     placeholder: true,
-    title: 'Mobile App',
-    type: 'Mobile Application',
+    title: 'Pandora in the cloud工藝筆記',
+    type: 'Website Design',
     year: '2026',
     duration: '4個月',
-    tags: ['App', 'UX Research'],
+    link: { label: '查看網站', url: 'https://skyun62.github.io/CloudBOX/' },
+    tags: ['Website', 'UX Research'],
     role: ['User Flow', 'UI Design', 'Prototype'],
-    summary: '放一個 App 設計案例，說明使用者靠它完成了什麼任務。',
-    cover: img('mobile-app', 'cover.svg', 1200, 1500, 'Mobile App 封面'),
+    summary: '源自於對玻璃藝術的喜愛，設計一個以玻璃藝術為主題的個人線上策展網站。',
+    cover: img('case-02', 'cloudboxnew.png', 1905, 1112, '潘朵拉的雲端盒子'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('mobile-app', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+    detail: img('case-02', 'cloudbox.mp4', 1600, 1000, '介面細節', '創作的終極心法就是 大膽創作！'),
 
     // 01 專案概覽
-    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+    overview: '',
 
     // 02 背景
-    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+    background: '藉由這個專案，探索藝術與數位展示之間的可能性，作為未來承接藝術家及創作者網站設計專案的實際案例。 ',
 
     // 03 挑戰（可以增加或刪掉幾條）
     challenges: [
-      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
-      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
-      '【挑戰 3】專案中最難做決定的地方。'
+      '網紅的時代逐漸走向降匠人精神，藝術家及創作者的作品希望能被更多人看見',
+      '分散的藝術作品與創作者資訊需要被整合',
+  
     ],
 
     // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
     process: [
       {
-        step: 'Discover',
-        title: '【研究】你怎麼了解問題',
-        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
-        image: img('mobile-app', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
-      },
-      {
         step: 'Define',
-        title: '【架構】你怎麼整理資訊',
-        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
-        image: img('mobile-app', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+        title: '以藝術品視覺為中心，透過故事創造藝術氛圍的線上展示體驗',
+        text: '透過作品影像與文字敘述，呈現藝術家的創作特色與故事。',
+        image: img('case-02', 'cloudbox1.png', 1600, 1000, '資訊架構', '此為一個德國藝術家，我非常喜歡他的創作！')
       },
       {
         step: 'Design',
-        title: '【線框】你怎麼驗證方向',
-        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
-        image: img('mobile-app', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+        title: '設計思路',
+        text: '雲霧中總有驚喜發現！Logo與概念名為潘朵拉的雲端盒子，以古老神話傳說與雲朵意象結合，傳達「驚喜」！\n使用宙黑體（Zev Hei TC)作為主要字體，搭配簡單的線條與留白，呈現藝術品的精緻感。',
+        image: img('case-02', 'cloudbox2.png', 1600, 1000, '線框', '當我們在思考時常以💭雲朵的意象來表達，這次的設計也以雲朵作為主視覺，並將雲朵與括號結合，呈現出雲霧中的總有驚喜發現。')
       }
     ],
 
     // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
     final: {
-      wire: img('mobile-app', 'wireframe.svg', 1600, 1000, '線框'),
-      ui: img('mobile-app', 'final.svg', 1600, 1000, '完稿介面'),
-      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+      wire: img('case-02', 'cloudold1.png', 1600, 1000, 'v1'),
+      ui: img('case-02', 'cloudboxnew.png', 1600, 1000, 'v3'),
+      text: '網站經歷過三次改良，原先只是單純的概念作品展示，後來重新思考了logo與意象，從字體與主視覺進行更新改版。'
     }
   },
 
@@ -216,7 +211,7 @@ export const works: Work[] = [
       },
       {
         step: 'Design',
-        title: '【線框】你怎麼驗證方向',
+        title: '設計思路',
         text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
         image: img('web-app-dashboard', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
       }
