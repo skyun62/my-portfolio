@@ -170,10 +170,11 @@ export const works: Work[] = [
     // 基本資料
     slug: 'web-app-dashboard',
     placeholder: true,
-    title: 'Web App Dashboard',
+    title: '文資導覽系統',
     type: 'Web Application',
     year: '2026',
     duration: '4個月',
+    link: { label: '查看網站', url: 'https://skyun62.github.io/CloudBOX/' },
     tags: ['App'],
     role: ['Information Architecture', 'UI Design', 'Design System'],
     summary: '放一個後台、儀表板或 SaaS 介面案例。',
@@ -230,10 +231,11 @@ export const works: Work[] = [
     // 基本資料
     slug: 'ux-audit',
     placeholder: true,
-    title: 'UX Audit',
+    title: '燈飾家具行',
     type: 'Product Optimization',
     year: '2026',
     duration: '4個月',
+    link: { label: '查看網站', url: 'https://skyun62.github.io/CloudBOX/' },
     tags: ['UX Research', 'Redesign'],
     role: ['Heuristic Review', 'Usability Testing', 'UX Improvement'],
     summary: '放一個既有產品優化或體驗健檢案例。',
@@ -290,29 +292,30 @@ export const works: Work[] = [
     // 基本資料
     slug: 'case-05',
     placeholder: true,
-    title: '【案例 05 名稱】',
-    type: '【類型，例如 Website Design】',
-    year: '2026',
-    duration: '4個月',
+    title: '衛福部採購稽核系統',
+    type: 'system Design',
+    year: '2025',
+    duration: '8個月',
+    link: { label: '此專案涉及專案機敏資料 恕不公開展示', url: '' },
     tags: ['Website'],
     role: ['【負責範圍 1】', '【負責範圍 2】'],
-    summary: '【用一句話說明這個案例】',
-    cover: img('case-05', 'cover.svg', 1600, 1000, '【案例 05 名稱】 封面'),
+    summary: '參與深度需求挖掘與系統架構定義，針對不同行政層級設計「權限分流機制」，確保流程嚴謹且操作直覺。',
+    cover: img('case-05', 'weifuboo1.jpg', 1600, 1000, '【案例 05 名稱】 封面'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-05', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+    detail: img('case-05', 'detail.svg', 1600, 1000, '介面細節', '示意圖僅供參考'),
 
     // 01 專案概覽
-    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+    overview: '',
 
     // 02 背景
-    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+    background: '因應環保節能減碳，與政府部門推動無紙化公文流程，將原本高度依賴紙本公文傳遞的採購稽核流程數位化。',
 
     // 03 挑戰（可以增加或刪掉幾條）
     challenges: [
-      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
-      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
-      '【挑戰 3】專案中最難做決定的地方。'
+      '案件類型繁多且資料量龐大，不同角色間的權限與操作需求差異高',
+      '現有流程高度依賴紙本公文傳遞，導致案件處理時間長且追蹤困難',
+      '系統涉及大量圖片、表格與案件狀態資訊，原有流程缺乏明確層級與順序，造成操作複雜度提高'
     ],
 
     // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
@@ -326,14 +329,14 @@ export const works: Work[] = [
       {
         step: 'Define',
         title: '【架構】你怎麼整理資訊',
-        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
+        text: '1.使用者皆為公務體系人員，需符合高度專業化的業務流程與術語使用情境\n2.涉及多角色、多層級權限設計（包含受稽核單位、稽核單位、稽查人員、考核委員、主副辦人員等）\n3.以無紙化為目標，將原有公文往返流程數位化並建立標準化作業流程',
         image: img('case-05', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
       },
       {
         step: 'Design',
-        title: '【線框】你怎麼驗證方向',
+        title: '設計思路',
         text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
-        image: img('case-05', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+        image: img('case-05', 'weifuboo_road.jpg', 1600, 1000, '線框', '【圖片下方的說明】')
       }
     ],
 
@@ -341,7 +344,7 @@ export const works: Work[] = [
     final: {
       wire: img('case-05', 'wireframe.svg', 1600, 1000, '線框'),
       ui: img('case-05', 'final.svg', 1600, 1000, '完稿介面'),
-      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+      text: '示意圖僅供參考'
     }
   },
 
