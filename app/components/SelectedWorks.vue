@@ -70,8 +70,7 @@ onBeforeUnmount(() => {
     <div class="sel__sticky">
       <header class="wrap sel__head">
         <div>
-          <p class="sec-head__no label">Selected Design Cases</p>
-          <h2 id="sel-title" class="sec-title display">Cheese <span class="sel__indent">I've found<span class="accent">.</span></span></h2>
+          <h2 id="sel-title" class="sec-title display tex-print">Cheese <span class="sel__indent">I've found<span class="accent">.</span></span></h2>
         </div>
         <div class="sel__aside">
           <p class="zh">每個案例都是一段找起司的過程：起司被搬到哪裡、路怎麼走、最後找到了什麼。</p>
@@ -113,7 +112,6 @@ onBeforeUnmount(() => {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: var(--gutter);
   align-items: end; margin-bottom: clamp(32px, 4vh, 56px);
 }
-.sel__head .sec-head__no { margin-bottom: 14px; }
 .sel__indent { display: inline-block; }
 .sel__aside { display: grid; gap: 14px; justify-items: start; color: var(--c-muted); font-size: 15px; }
 
@@ -145,6 +143,7 @@ onBeforeUnmount(() => {
 .sel.is-pinned { padding: 0; }
 .sel.is-pinned .sel__sticky {
   position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h));
+  padding-top: clamp(32px, 7vh, 88px); /* 標題上方預留的空間 */
   display: flex; flex-direction: column; justify-content: center; overflow: hidden;
 }
 

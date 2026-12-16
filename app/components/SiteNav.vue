@@ -20,7 +20,7 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.style.over
   <header class="nav theme-dark" :class="{ 'is-open': open }">
     <div class="nav__bar wrap">
       <NuxtLink to="/" class="nav__brand" data-cursor="HOME">
-        <img :src="asset('/logo.svg')" class="nav__logo" width="34" height="34" alt="" aria-hidden="true">{{ site.brand }}
+        <img :src="asset('/logo.svg')" class="nav__logo" width="40" height="23" alt="" aria-hidden="true">{{ site.brand }}
       </NuxtLink>
 
       <nav id="menu" class="nav__menu" aria-label="主要導覽">
@@ -45,14 +45,13 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.style.over
 <style scoped>
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
-  border-bottom: var(--bw) solid var(--c-line);
 }
-.nav__bar { height: calc(var(--nav-h) - var(--bw)); display: flex; align-items: center; gap: 32px; }
+.nav__bar { height: var(--nav-h); display: flex; align-items: center; gap: 32px; }
 .nav__brand {
   display: inline-flex; align-items: center; gap: 12px; margin-right: auto;
   font-family: var(--font-display); font-size: 19px; text-transform: uppercase; text-decoration: none; letter-spacing: -0.02em;
 }
-.nav__logo { width: 34px; height: 34px; transition: transform 0.4s var(--ease); }
+.nav__logo { width: 40px; height: auto; transition: transform 0.4s var(--ease); }
 .nav__brand:hover .nav__logo { transform: rotate(-8deg); }
 .nav__menu { display: flex; align-items: center; gap: 28px; }
 .nav__list { display: flex; gap: 4px; }

@@ -102,7 +102,10 @@ const chapters = [
               <p :class="{ 'ph-text': work.placeholder }">{{ p.text }}</p>
             </div>
             <figure v-reveal class="cs__fig">
-              <span class="cs__img tex-grain-img"><img :src="asset(p.image.src)" :width="p.image.w" :height="p.image.h" :alt="p.image.alt" loading="lazy" decoding="async"></span>
+              <span class="cs__img tex-grain-img">
+                <video v-if="isVideo(p.image.src)" :src="asset(p.image.src)" :width="p.image.w" :height="p.image.h" :aria-label="p.image.alt" autoplay muted loop playsinline preload="metadata" />
+                <img v-else :src="asset(p.image.src)" :width="p.image.w" :height="p.image.h" :alt="p.image.alt" loading="lazy" decoding="async">
+              </span>
               <figcaption v-if="p.image.caption" class="label">{{ p.image.caption }}</figcaption>
             </figure>
           </div>
