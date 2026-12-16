@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
 }
 .sel__head {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: var(--gutter);
-  align-items: end; margin-bottom: clamp(32px, 4vh, 56px);
+  align-items: end; margin-bottom: clamp(32px, 4vh, 60px);
 }
 .sel__indent { display: inline-block; }
 .sel__aside { display: grid; gap: 14px; justify-items: start; color: var(--c-muted); font-size: 15px; }

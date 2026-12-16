@@ -20,6 +20,10 @@ export type Tag = 'Website' | 'App' | 'UX Research' | 'Redesign'
 
 export interface Img { src: string; w: number; h: number; alt: string; caption?: string }
 
+// 圖片來源與授權（可省略）：有填才會顯示在案例頁最下方
+export interface PhotoCredit { subject: string; author: string; license: string; licenseUrl: string; source: string }
+export interface Credits { original?: { label: string; url: string }; notes: string[]; photos: PhotoCredit[] }
+
 export interface Work {
   slug: string
   placeholder: boolean
@@ -39,6 +43,7 @@ export interface Work {
   responsibilities?: string[] // 已不在頁面上顯示（My Role 區塊已移除）
   process: { step: string; title: string; text: string; image: Img }[]
   final: { wire: Img; ui: Img; text: string }
+  credits?: Credits
 }
 
 export const tags: Tag[] = ['Website', 'App', 'UX Research', 'Redesign']
@@ -60,52 +65,76 @@ export const works: Work[] = [
     link: { label: '查看網站', url: 'https://skyun62.github.io/heritage-guide/' },
     tags: ['App'],
     role: ['Information Architecture', 'UI Design', 'Design System'],
-    summary: '放一個後台、儀表板或 SaaS 介面案例。',
+    summary: '原本只給公務人員使用的文資圖台，改版成 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。',
     cover: img('case-03', 'heritage-guide-cover-no-text.jpg', 1600, 1000, '文資導覽系統封面：網站首頁與 App 手機畫面'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-03', 'heritage-guide-web-demo.mp4', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+    detail: img('case-03', 'heritage-guide-web-demo.mp4', 1600, 1000, '網站操作示範影片', '展示版網站操作錄影。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」'),
 
     // 01 專案概覽
-    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+    overview: '',
 
     // 02 背景
-    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+    background: '文資導覽原本是一套公務圖台。根據後台數據，一年的使用量僅數千人次，幾乎都是公務人員。App 雖然有 10,000 次下載，但從使用者留言來看，多數下載者是被老師要求安裝的學生，或是喜愛文物的民眾，主要族群為公務人員與教職員。',
 
     // 03 挑戰（可以增加或刪掉幾條）
     challenges: [
-      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
-      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
-      '【挑戰 3】專案中最難做決定的地方。'
+      '使用族群轉換：原本的介面和用語是為專業人員設計的，一般旅人看不懂，也找不到逛的理由。',
+      '缺乏自發使用的動機：下載數看起來不少，但多數來自被動安裝，留存和主動使用都很低。',
+      'Web 與 App 斷裂：兩端的功能雖共用同一組資料庫內容，不過線上地圖與線下VR體驗連接不起來。'
     ],
 
     // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
     process: [
       {
         step: 'Discover',
-        title: '【研究】你怎麼了解問題',
-        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
-        image: img('web-app-dashboard', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+        title: '透過後台數據與真實應用程式下載區的留言 發現使用者痛點',
+        text: '■ 數據分析：檢視後台10多年來的使用人數與使用者組成，確認使用者集中在公務端。\n■ 留言分析：整理 App 商店的評論，發現多數下載來自課堂要求，而不是自發使用。',
+        image: img('case-03', 'process-1-discover.jpg', 1600, 1200, '首頁搜尋「大稻埕」，搜尋框下方列出相關的文化資產', '展示版網站截圖。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
       },
       {
         step: 'Define',
-        title: '【架構】你怎麼整理資訊',
-        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
-        image: img('web-app-dashboard', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+        title: '以旅人的動線重新規劃資訊架構',
+        text: '■ Web 負責出發前的探索與行程規劃：搜尋、主題遊程、加入我的行程。\n■ App 負責現場體驗：附近文資、掃描、語音導覽，並透過 QR Code 把 Web 上規劃好的行程帶到手機。',
+        image: img('case-03', 'process-2-define.jpg', 1600, 1200, '首頁的文化主題遊程區塊，四條路線標示景點數、時間與距離', '展示版網站截圖。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
       },
       {
         step: 'Design',
         title: '設計思路',
-        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
-        image: img('web-app-dashboard', 'app-section.mp4', 1600, 1200, 'App 操作示範影片：從附近地圖點選大稻埕霞海城隍廟，打開介紹並播放語音導覽', '照片：舟集 Boattoad（CC BY-SA 4.0）、Supanut Arunoprayote（CC BY 4.0），來源 Wikimedia Commons')
+        text: '■ 從「資料工具」轉為「走讀故事」：首頁以「與百年文資展開一場步行對話」為主軸，用主題遊程取代條列式、單點式的資料查詢。\n■ 降低進入門檻：由於普羅大眾並不曉得艱澀的文物分類標準，因此把專業冷僻用語改寫為民眾聽得懂的說法，並提供中、英、日、韓四種語言。\n■ 一致且無障礙：Web 與 App 使用同一套視覺系統，並依 AA 等級的無障礙規範設計，例如動畫可以暫停、尊重系統的減少動態設定。',
+        image: img('case-03', 'process-3-design.jpg', 1600, 1200, '我的行程頁開啟分享行程 QR Code，可用 App 掃描匯入', '展示版網站截圖。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
       }
     ],
 
     // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
     final: {
-      wire: img('case-03', 'historyold.png', 1600, 1200, '線框'),
-      ui: img('web-app-dashboard', 'final.svg', 1600, 1200, '完稿介面'),
-      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+      wire: img('case-03', 'historyold-4x3.png', 1600, 1200, '改版前：公務圖台的地圖搜尋頁'),
+      ui: img('case-03', 'heritage-guide-map-4x3.jpg', 1600, 1200, '改版後：Heritage-Guide 的文化資產地圖頁'),
+      text: '原先為公務人員使用的文資圖台，改版後成為 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。'
+    },
+
+    // 圖片來源與授權（顯示在頁面最下方）
+    credits: {
+      original: { label: '文化資產導覽地圖（文化部文化資產局）', url: 'https://nav.boch.gov.tw/cpl2/' }, // 改版前畫面的出處
+      notes: [
+        '改版前畫面為上述網站的公開頁面截圖，僅供說明設計前後差異，著作權屬原權利人所有。截圖中的地圖底圖來源：內政部國土測繪中心。',
+        '改版後畫面為展示版網站，景點與行程內容為模擬資料，非政府機關官方網站。',
+        '下列照片取自 Wikimedia Commons，著作權屬各作者所有，依創用 CC 授權條款使用。照片經縮放與裁切，首頁主視覺另加深色遮罩；作者並未認可或推薦本作品。'
+      ],
+      photos: [
+        { subject: '艋舺龍山寺（首頁主視覺）', author: 'Bernard Gagnon', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Longshan_Temple,_Taipei_01.jpg' },
+        { subject: '大稻埕霞海城隍廟', author: '舟集 Boattoad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:PXL_%E5%A4%A7%E7%A8%BB%E5%9F%95%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F_10_%E7%AB%8B%E9%9D%A2_%E5%A4%9C%E6%99%AF.jpg' },
+        { subject: '艋舺龍山寺', author: 'Goranq', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA.jpg' },
+        { subject: '臺北府城北門', author: '林先生', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:North_Gate_of_Taipei_City_and_National_Taxation_Bureau_of_Taipei_20170805.jpg' },
+        { subject: '迪化街歷史街屋群', author: 'Supanut Arunoprayote', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Buildings_along_Dihua_Street_07.23_(2).jpg' },
+        { subject: '新芳春茶行', author: 'Supanut Arunoprayote', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Leng_Leng_Furniture,_Sin_Hong_Choon_and_Mitsubishi_Freeca_20230729.jpg' },
+        { subject: '李春生紀念教堂', author: 'lienyuan lee', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Li_Chunsheng_Memorial_Church_20130212.jpg' },
+        { subject: '陳天來故居', author: 'Pbdragonwang', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E9%99%B3%E5%A4%A9%E4%BE%86%E6%95%85%E5%B1%85.JPG' },
+        { subject: '大稻埕碼頭', author: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Flood-Gate-01.jpg' },
+        { subject: '西門紅樓', author: 'Chainwit.', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Bangkah_Taipei_-_Red_House_Theater_-_facade_(2025)_-_img_07.jpg' },
+        { subject: '寶藏巖歷史聚落', author: 'Fcuk1203', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%AF%B6%E8%97%8F%E5%B7%96%E8%81%9A%E8%90%BD.jpg' },
+        { subject: '剝皮寮歷史街區', author: 'Men1399', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E9%84%89%E5%9C%9F%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83.jpg' }
+      ]
     }
   },
 
@@ -353,58 +382,83 @@ export const works: Work[] = [
     // 基本資料
     slug: 'case-06',
     placeholder: true,
-    title: '【案例 06 名稱】',
-    type: '【類型，例如 Mobile Application】',
+    title: '文資導覽系統',
+    type: 'Web Application',
     year: '2026',
-    duration: '4個月',
+    duration: '2.5個月',
+    link: { label: '查看網站', url: 'https://skyun62.github.io/heritage-guide/' },
     tags: ['App'],
-    role: ['【負責範圍 1】', '【負責範圍 2】'],
-    summary: '【用一句話說明這個案例】',
-    cover: img('case-06', 'cover.svg', 1200, 1500, '【案例 06 名稱】 封面'),
+    role: ['Information Architecture', 'UI Design', 'Design System'],
+    summary: '原本只給公務人員使用的文資圖台，改版成 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。',
+    cover: img('case-06', 'app-cover.jpg', 1600, 1200, '文資導覽 App 封面：主題遊程、景點語音導覽與我的行程三個手機畫面'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-06', 'detail.svg', 1600, 1000, '介面細節', '【圖片下方的說明】'),
+    detail: img('case-03', 'heritage-guide-web-demo.mp4', 1600, 1000, '網站操作示範影片', '展示版網站操作錄影。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」'),
 
     // 01 專案概覽
-    overview: '【專案概覽】用 2–3 句話說明：這是什麼產品或服務、給誰使用、這次專案要達成什麼。',
+    overview: '',
 
     // 02 背景
-    background: '【背景】原本的狀況是什麼？為什麼現在需要做這個專案？',
+    background: '文資導覽原本是一套公務圖台。根據後台數據，一年的使用量僅數千人次，幾乎都是公務人員。App 雖然有 10,000 次下載，但從使用者留言來看，多數下載者是被老師要求安裝的學生，或是喜愛文物的民眾，主要族群為公務人員與教職員。',
 
     // 03 挑戰（可以增加或刪掉幾條）
     challenges: [
-      '【挑戰 1】使用者遇到的主要問題，盡量具體描述情境。',
-      '【挑戰 2】商業或技術上的限制，例如時程、預算、既有系統。',
-      '【挑戰 3】專案中最難做決定的地方。'
+      '使用族群轉換：原本的介面和用語是為專業人員設計的，一般旅人看不懂，也找不到逛的理由。',
+      '缺乏自發使用的動機：下載數看起來不少，但多數來自被動安裝，留存和主動使用都很低。',
+      'Web 與 App 斷裂：兩端的功能雖共用同一組資料庫內容，不過線上地圖與線下VR體驗連接不起來。'
     ],
 
     // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
     process: [
       {
         step: 'Discover',
-        title: '【研究】你怎麼了解問題',
-        text: '【說明】用了什麼方法（訪談、問卷、數據、競品分析），以及最重要的一個發現。',
-        image: img('case-06', 'research.svg', 1600, 1000, '研究整理', '【圖片下方的說明】')
+        title: '透過後台數據與真實應用程式下載區的留言 發現使用者痛點',
+        text: '■ 數據分析：檢視後台10多年來的使用人數與使用者組成，確認使用者集中在公務端。\n■ 留言分析：整理 App 商店的評論，發現多數下載來自課堂要求，而不是自發使用。',
+        image: img('case-06', 'app-process-1-discover.jpg', 1600, 1200, 'App 搜尋「大稻埕」的結果，以及迪化街歷史街屋群的景點頁', '展示版 App 畫面。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
       },
       {
         step: 'Define',
-        title: '【架構】你怎麼整理資訊',
-        text: '【說明】Sitemap 或使用流程的關鍵決定：什麼放前面、什麼拿掉，以及為什麼。',
-        image: img('case-06', 'architecture.svg', 1600, 1000, '資訊架構', '【圖片下方的說明】')
+        title: '以旅人的動線重新規劃資訊架構',
+        text: '■ Web 負責出發前的探索與行程規劃：搜尋、主題遊程、加入我的行程。\n■ App 負責現場體驗：附近文資、掃描、語音導覽，並透過 QR Code 把 Web 上規劃好的行程帶到手機。',
+        image: img('case-06', 'app-process-2-define.jpg', 1600, 1200, 'App 的主題遊程列表，以及大稻埕茶香與街屋巡禮的遊程內容', '展示版 App 畫面。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
       },
       {
         step: 'Design',
-        title: '【線框】你怎麼驗證方向',
-        text: '【說明】線框階段測試了什麼、根據回饋改了什麼。',
-        image: img('case-06', 'wireframe.svg', 1600, 1000, '線框', '【圖片下方的說明】')
+        title: '設計思路',
+        text: '■ 從「資料工具」轉為「走讀故事」：首頁以「與百年文資展開一場步行對話」為主軸，用主題遊程取代條列式、單點式的資料查詢。\n■ 降低進入門檻：由於普羅大眾並不曉得艱澀的文物分類標準，因此把專業冷僻用語改寫為民眾聽得懂的說法，並提供中、英、日、韓四種語言。\n■ 一致且無障礙：Web 與 App 使用同一套視覺系統，並依 AA 等級的無障礙規範設計，例如動畫可以暫停、尊重系統的減少動態設定。',
+        image: img('case-06', 'app-process-3-design.jpg', 1600, 1200, 'App 的我的行程頁，以及分享行程 QR Code', '展示版 App 畫面。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
       }
     ],
 
     // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
     final: {
-      wire: img('case-06', 'wireframe.svg', 1600, 1000, '線框'),
-      ui: img('case-06', 'final.svg', 1600, 1000, '完稿介面'),
-      text: '【最終介面】挑 1–2 個最能代表成果的畫面，說明它解決了前面哪一個挑戰。'
+      wire: img('case-03', 'historyold-4x3.png', 1600, 1200, '改版前：公務圖台的地圖搜尋頁'),
+      ui: img('case-03', 'heritage-guide-map-4x3.jpg', 1600, 1200, '改版後：Heritage-Guide 的文化資產地圖頁'),
+      text: '原先為公務人員使用的文資圖台，改版後成為 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。'
+    },
+
+    // 圖片來源與授權（顯示在頁面最下方）
+    credits: {
+      original: { label: '文化資產導覽地圖（文化部文化資產局）', url: 'https://nav.boch.gov.tw/cpl2/' }, // 改版前畫面的出處
+      notes: [
+        '改版前畫面為上述網站的公開頁面截圖，僅供說明設計前後差異，著作權屬原權利人所有。截圖中的地圖底圖來源：內政部國土測繪中心。',
+        '改版後的網站與 App 畫面皆為展示版，景點、行程、定位與語音內容為模擬資料，非政府機關官方網站或 App。',
+        '下列照片取自 Wikimedia Commons，著作權屬各作者所有，依創用 CC 授權條款使用。照片經縮放與裁切，首頁主視覺另加深色遮罩；作者並未認可或推薦本作品。'
+      ],
+      photos: [
+        { subject: '艋舺龍山寺（首頁主視覺）', author: 'Bernard Gagnon', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Longshan_Temple,_Taipei_01.jpg' },
+        { subject: '大稻埕霞海城隍廟', author: '舟集 Boattoad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:PXL_%E5%A4%A7%E7%A8%BB%E5%9F%95%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F_10_%E7%AB%8B%E9%9D%A2_%E5%A4%9C%E6%99%AF.jpg' },
+        { subject: '艋舺龍山寺', author: 'Goranq', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA.jpg' },
+        { subject: '臺北府城北門', author: '林先生', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:North_Gate_of_Taipei_City_and_National_Taxation_Bureau_of_Taipei_20170805.jpg' },
+        { subject: '迪化街歷史街屋群', author: 'Supanut Arunoprayote', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Buildings_along_Dihua_Street_07.23_(2).jpg' },
+        { subject: '新芳春茶行', author: 'Supanut Arunoprayote', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Leng_Leng_Furniture,_Sin_Hong_Choon_and_Mitsubishi_Freeca_20230729.jpg' },
+        { subject: '李春生紀念教堂', author: 'lienyuan lee', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Li_Chunsheng_Memorial_Church_20130212.jpg' },
+        { subject: '陳天來故居', author: 'Pbdragonwang', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E9%99%B3%E5%A4%A9%E4%BE%86%E6%95%85%E5%B1%85.JPG' },
+        { subject: '大稻埕碼頭', author: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Flood-Gate-01.jpg' },
+        { subject: '西門紅樓', author: 'Chainwit.', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Bangkah_Taipei_-_Red_House_Theater_-_facade_(2025)_-_img_07.jpg' },
+        { subject: '寶藏巖歷史聚落', author: 'Fcuk1203', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%AF%B6%E8%97%8F%E5%B7%96%E8%81%9A%E8%90%BD.jpg' },
+        { subject: '剝皮寮歷史街區', author: 'Men1399', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E9%84%89%E5%9C%9F%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83.jpg' }
+      ]
     }
   }
 ]

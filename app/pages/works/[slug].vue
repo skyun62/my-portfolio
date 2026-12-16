@@ -123,6 +123,18 @@ const chapters = [
       <CompareSlider :before="work.final.wire" :after="work.final.ui" />
     </div>
 
+    <!-- 圖片來源與授權（works.ts 有填 credits 才顯示） -->
+    <section v-if="work.credits" id="credits" class="wrap cs__credits" aria-labelledby="credits-h">
+      <h2 id="credits-h" class="cs__credits-h">圖片來源與授權</h2>
+      <p v-if="work.credits.original">改版前畫面出處：<a :href="work.credits.original.url" target="_blank" rel="noopener">{{ work.credits.original.label }}</a></p>
+      <p v-for="(n, i) in work.credits.notes" :key="i">{{ n }}</p>
+      <ul>
+        <li v-for="c in work.credits.photos" :key="c.source">
+          <a :href="c.source" target="_blank" rel="noopener">{{ c.subject }}</a>，{{ c.author }}，<a :href="c.licenseUrl" target="_blank" rel="noopener license">{{ c.license }}</a>
+        </li>
+      </ul>
+    </section>
+
     <!-- Previous / Next -->
     <nav class="wrap cs__pager" aria-label="上一個與下一個專案">
       <NuxtLink :to="`/works/${prev.slug}`" class="cs__pg" data-cursor="PREV">
@@ -176,6 +188,12 @@ const chapters = [
 .cs__wide { display: grid; gap: 48px; padding-top: 56px; }
 .cs__detail { padding-top: 88px; }
 .cs__two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+
+.cs__credits { display: grid; gap: 10px; padding-top: 56px; font-size: 13px; line-height: 1.7; color: var(--c-muted); }
+.cs__credits-h { font-size: 16px; font-weight: 700; color: var(--c-fg); }
+.cs__credits ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 24px; margin-top: 6px; }
+.cs__credits a { text-decoration: underline; text-underline-offset: 3px; }
+.cs__credits a:hover { color: var(--c-fg); }
 
 .cs__pager { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(96px, 12vw, 180px); margin-bottom: clamp(96px, 12vw, 180px); border-top: var(--bw) solid var(--c-fg); border-bottom: var(--bw) solid var(--c-fg); }
 .cs__pg { display: grid; gap: 10px; padding: 28px 24px 28px 0; text-decoration: none; transition: background 0.2s; }
