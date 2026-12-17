@@ -70,10 +70,10 @@ onBeforeUnmount(() => {
     <div class="sel__sticky">
       <header class="wrap sel__head">
         <div>
-          <h2 id="sel-title" class="sec-title display tex-print">Cheese <span class="sel__indent">I've found<span class="accent">.</span></span></h2>
+          <h2 id="sel-title" class="sec-title display tex-print"><span class="accent">Cheese</span>,<span class="sel__indent">path,talent<span class="accent">.</span></span></h2>
         </div>
         <div class="sel__aside">
-          <p class="zh">每個案例都是一段找起司的過程：起司被搬到哪裡、路怎麼走、最後找到了什麼。</p>
+          <p class="zh">取自《誰搬走了我的乳酪？》這裡記錄靈感如何成形、拆解與轉變，找到乳酪的故事。</p>
           <NuxtLink to="/works" class="link-arrow">All design cases <span aria-hidden="true">→</span></NuxtLink>
         </div>
       </header>

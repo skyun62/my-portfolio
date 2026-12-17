@@ -5,10 +5,10 @@ import { site } from '~/data/site'
 const route = useRoute()
 const open = ref(false)
 const links = [
-  { to: '/works', label: 'Design Cases', n: '01' },
-  { to: '/services', label: 'Services', n: '02' },
-  { to: '/about', label: 'About', n: '03' },
-  { to: '/contact', label: 'Contact', n: '04' }
+  { to: '/works', label: 'Design Cases' },
+  { to: '/services', label: 'Services' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' }
 ]
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 
@@ -27,7 +27,7 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.style.over
         <ul class="nav__list">
           <li v-for="l in links" :key="l.to">
             <NuxtLink :to="l.to" class="nav__link" :class="{ 'is-active': isActive(l.to) }" :aria-current="isActive(l.to) ? 'page' : undefined">
-              <span class="nav__n label">{{ l.n }}</span>{{ l.label }}
+              {{ l.label }}
             </NuxtLink>
           </li>
         </ul>
@@ -59,14 +59,12 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.style.over
   position: relative; display: inline-flex; align-items: baseline; gap: 6px;
   padding: 8px 12px; font-weight: 700; text-decoration: none; text-transform: uppercase; font-size: 14px; letter-spacing: 0.02em;
 }
-.nav__n { font-size: 10px; color: var(--c-muted); }
 .nav__link::after {
   content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: var(--bw);
   background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease);
 }
 .nav__link:hover::after { transform: scaleX(1); }
 .nav__link.is-active { background: var(--c-fg); color: var(--c-bg); }
-.nav__link.is-active .nav__n { color: var(--c-accent); }
 .nav__link.is-active::after { display: none; }
 .nav__menu-foot { display: none; }
 .nav__toggle { display: none; align-items: center; gap: 12px; font-weight: 600; min-height: 44px; }
@@ -93,10 +91,8 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.style.over
     font-family: var(--font-display); font-size: clamp(34px, 10vw, 56px); line-height: 1; letter-spacing: -0.03em;
     border-bottom-color: rgba(243, 240, 232, 0.25);
   }
-  .nav__n { font-family: var(--font-label); font-size: 12px; color: var(--gray-on-dark); align-self: flex-start; margin-top: 6px; }
   .nav__link::after { display: none; }
   .nav__link.is-active { background: none; color: var(--signal-orange); }
-  .nav__link.is-active .nav__n { color: var(--signal-orange); }
   .nav__menu :focus-visible { outline-color: var(--signal-orange); }
   .nav__menu-foot { display: block; }
 }

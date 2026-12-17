@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
 
+// 全站分頁標題模板：「頁面名稱 — 品牌名」（取代 nuxt.config 裡的 YOUR NAME 預設值）
+useHead({ titleTemplate: `%s — ${site.brand}` })
+
 useHead({
   script: [{
     type: 'application/ld+json',

@@ -23,7 +23,7 @@ function toTop() {
         </div>
         <div>
           <p class="label foot__k">Instagram</p>
-          <a :href="igUrl" target="_blank" rel="noopener noreferrer" class="foot__v">@{{ site.instagram }} ↗</a>
+          <a :href="igUrl" target="_blank" rel="noopener noreferrer" class="foot__v">@{{ site.instagram }} →</a>
         </div>
         <div>
           <p class="label foot__k">Location</p>

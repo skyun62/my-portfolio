@@ -14,12 +14,12 @@ const marquee2 = ['Ricotta', 'Brie', 'Gouda', 'Parmigiano', 'Cheesecake']
 <template>
   <div>
     <SelectedWorks />
-    <Marquee :items="tools" tone="dark" />
     <AboutBlock />
+    <Marquee :items="tools" tone="orange" />
     <HeroBlock />
     <CheeseWall />
     <Marquee :items="marquee2" tone="light" :speed="28" />
     <ProcessTimeline />
-    <ContactFooter />
+    <ContactFooter hide-label />
   </div>
 </template>

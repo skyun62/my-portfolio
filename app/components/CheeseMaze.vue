@@ -736,8 +736,7 @@ const status = computed(() => {
         <!-- 完成 -->
         <div v-else ref="doneCard" class="cm__card cm__card--done" role="dialog" aria-modal="true" aria-labelledby="cm-done">
           <div class="cm__face cm__face--done"><img :src="mouseSrc" alt="" width="400" height="400"></div>
-          <span class="label cm__accent">Cheese found ✓</span>
-          <h2 id="cm-done" class="cm__q zh">找到起司了！</h2>
+          <h2 id="cm-done" class="cm__q zh">完成！</h2>
           <dl class="cm__sum">
             <template v-for="[k, v] in summary" :key="k"><dt class="label">{{ k }}</dt><dd>{{ v }}</dd></template>
           </dl>
@@ -807,7 +806,7 @@ const status = computed(() => {
 .cm__card {
   position: relative; width: min(100%, 480px); max-height: calc(100% - 16px); overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
   display: grid; gap: 12px; padding: 24px; border-radius: 26px;
-  background: #1a1a1a; border: 2.5px solid var(--cheese); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 6px 6px 0 var(--cheese);
+  background: #1a1a1a; border: 1px solid rgba(243, 240, 232, 0.12); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); /* 原本的黃色外框與黃色位移陰影已移除 */
 }
 .cm__card--intro, .cm__card--done { justify-items: center; text-align: center; padding-top: 18px; }
 .cm__face { width: 120px; }
@@ -903,7 +902,7 @@ const status = computed(() => {
   .cm__pad { display: grid; }
   .cm.is-intro .cm__pad { visibility: hidden; }
   .cm__modal { position: fixed; top: var(--nav-h); z-index: 80; padding: 14px; }
-  .cm__card { padding: 20px 18px; border-radius: 22px; max-height: calc(100svh - var(--nav-h) - 28px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 4px 4px 0 var(--cheese); }
+  .cm__card { padding: 20px 18px; border-radius: 22px; max-height: calc(100svh - var(--nav-h) - 28px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
   .cm__face { width: 96px; }
   .cm__q { font-size: 20px; }
 }

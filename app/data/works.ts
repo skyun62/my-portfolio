@@ -7,7 +7,7 @@
 //   改 slug 時，public/works/ 裡同名的資料夾也要一起改
 // - 圖片放在 public/works/<slug>/，換成 .jpg / .png 時，把該筆 img(...) 裡的 .svg 改掉
 //   img(slug, '檔名', 寬, 高, '圖片說明', '圖片下方的小字（可省略）')
-// - tags 只能用 'Website'、'App'、'UX Research'、'Redesign'
+// - tags 只能用 'Website'、'System'、'App'
 // - 內容寫好後把 placeholder 改成 false，頁面上的「PLACEHOLDER」標記就會消失
 // - 這裡的順序就是網站上顯示的順序
 // - 文字要換行時，在想換行的地方打 \n（例如 '第一行\n第二行'），空一行就打 \n\n
@@ -16,7 +16,7 @@
 //   url 留空 '' 或整行刪掉，按鈕就不會出現
 // - detail（介面細節）可以放影片：把檔名換成 .mp4 或 .webm（例如 'detail.mp4'），會自動播放、靜音、循環
 // ─────────────────────────────────────────────
-export type Tag = 'Website' | 'App' | 'UX Research' | 'Redesign'
+export type Tag = 'Website' | 'System' | 'App'
 
 export interface Img { src: string; w: number; h: number; alt: string; caption?: string }
 
@@ -46,7 +46,7 @@ export interface Work {
   credits?: Credits
 }
 
-export const tags: Tag[] = ['Website', 'App', 'UX Research', 'Redesign']
+export const tags: Tag[] = ['Website', 'System', 'App']
 
 const img = (slug: string, file: string, w: number, h: number, alt: string, caption?: string): Img => ({
   src: `/works/${slug}/${file}`, w, h, alt, caption
@@ -58,18 +58,18 @@ export const works: Work[] = [
     // 基本資料
     slug: 'web-app-dashboard',
     placeholder: true,
-    title: '文資導覽系統',
+    title: '文資導覽系統WEB',
     type: 'Web Application',
     year: '2026',
     duration: '2.5個月',
     link: { label: '查看網站', url: 'https://skyun62.github.io/heritage-guide/' },
-    tags: ['App'],
+    tags: ['Website'],
     role: ['Information Architecture', 'UI Design', 'Design System'],
     summary: '原本只給公務人員使用的文資圖台，改版成 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。',
     cover: img('case-03', 'heritage-guide-cover-no-text.jpg', 1600, 1000, '文資導覽系統封面：網站首頁與 App 手機畫面'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-03', 'heritage-guide-web-demo.mp4', 1600, 1000, '網站操作示範影片', '展示版網站操作錄影。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」'),
+    detail: img('case-03', 'heritage-guide-web-demo.mp4', 1600, 1000, '網站操作示範影片', '展示版網站操作錄影'),
 
     // 01 專案概覽
     overview: '',
@@ -90,19 +90,19 @@ export const works: Work[] = [
         step: 'Discover',
         title: '透過後台數據與真實應用程式下載區的留言 發現使用者痛點',
         text: '■ 數據分析：檢視後台10多年來的使用人數與使用者組成，確認使用者集中在公務端。\n■ 留言分析：整理 App 商店的評論，發現多數下載來自課堂要求，而不是自發使用。',
-        image: img('case-03', 'process-1-discover.jpg', 1600, 1200, '首頁搜尋「大稻埕」，搜尋框下方列出相關的文化資產', '展示版網站截圖。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
+        image: img('case-03', 'process-1-discover.jpg', 1600, 1200, '首頁搜尋「大稻埕」，搜尋框下方列出相關的文化資產', '展示版網站截圖')
       },
       {
         step: 'Define',
         title: '以旅人的動線重新規劃資訊架構',
         text: '■ Web 負責出發前的探索與行程規劃：搜尋、主題遊程、加入我的行程。\n■ App 負責現場體驗：附近文資、掃描、語音導覽，並透過 QR Code 把 Web 上規劃好的行程帶到手機。',
-        image: img('case-03', 'process-2-define.jpg', 1600, 1200, '首頁的文化主題遊程區塊，四條路線標示景點數、時間與距離', '展示版網站截圖。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
+        image: img('case-03', 'process-2-define.jpg', 1600, 1200, '首頁的文化主題遊程區塊，四條路線標示景點數、時間與距離', '展示版網站截圖')
       },
       {
         step: 'Design',
         title: '設計思路',
         text: '■ 從「資料工具」轉為「走讀故事」：首頁以「與百年文資展開一場步行對話」為主軸，用主題遊程取代條列式、單點式的資料查詢。\n■ 降低進入門檻：由於普羅大眾並不曉得艱澀的文物分類標準，因此把專業冷僻用語改寫為民眾聽得懂的說法，並提供中、英、日、韓四種語言。\n■ 一致且無障礙：Web 與 App 使用同一套視覺系統，並依 AA 等級的無障礙規範設計，例如動畫可以暫停、尊重系統的減少動態設定。',
-        image: img('case-03', 'process-3-design.jpg', 1600, 1200, '我的行程頁開啟分享行程 QR Code，可用 App 掃描匯入', '展示版網站截圖。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
+        image: img('case-03', 'process-3-design.jpg', 1600, 1200, '我的行程頁開啟分享行程 QR Code，可用 App 掃描匯入', '展示版網站截圖')
       }
     ],
 
@@ -141,6 +141,68 @@ export const works: Work[] = [
   // ══ 第 2 筆 ══════════════════════════════════
   {
     // 基本資料
+    slug: 'case-01',
+    placeholder: true,
+    title: 'Momento郵寄遊記',
+    type: 'Website Design',
+    year: '2026',
+    duration: '3個月',
+    link: { label: '查看網站', url: 'https://www.figma.com/proto/B6lDwWeRMmmC4qgdjlGxK2/%E9%83%B5%E5%AF%84?node-id=381-1109&t=BKfOetZHQs2dQV7P-1' },
+    tags: ['Website'],
+    role: ['UX Research', 'Information Architecture', 'UI Design'],
+    summary: '一款讓外國旅客在台灣旅途中記錄旅程、生成專屬明信片並寄回家鄉的個人化旅行記憶服務。',
+    cover: img('case-01', 'momento.png', 1600, 1000, '台灣好行 封面'),
+
+    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
+    detail: img('case-01', 'moto.mp4', 1600, 1000, '介面細節', '故事最後 外國賓客還是買了佳德鳳梨酥🍍看來美食還是外國人的台灣最愛！'),
+
+    // 01 專案概覽
+    overview: '',
+
+    // 02 背景
+    background: '在維運台灣好行網站的過程中，發現使用者在意遊程安排自由度、交通便利性、回憶獨特性。因此，我重新設計並改版，精準對應個人化旅行記憶服務。',
+
+    // 03 挑戰（可以增加或刪掉幾條）
+    challenges: [
+      '現有網站定位模糊，觀光性質與固定公車路線資訊混在一起',
+      '根據GA報告顯示，真實使用者為長者，最常使用的模組是公車時刻表，不過使用網頁查找公車實屬不易',
+      '網站功能包含多語系，維運過程中仰賴人力維護，外國旅客時常看見缺漏資訊'
+    ],
+
+    // 04 負責內容（可以增加或刪掉幾條）
+    responsibilities: [
+      '實際去到台灣好行展覽地點，觀察使用者在現場的行為，並進行訪談與問卷調查',
+      '將使用者的需求與痛點整理成資訊架構，並設計使用者流程與線框',
+    
+    ],
+
+    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
+    process: [
+      {
+        step: 'Define',
+        title: '捨棄客群兼融性，打造精準個人化旅程',
+        text: '設計重點原則為補足現有的客群需求，將TA重新定調為初次來訪的外國旅客，捨棄「客群兼容性」，將核心功能提取出來並放大優勢。\n將公車站點等功能與安排行程分開，設計思路分為桌機版本與手機版本。',
+        image: img('case-01', 'define.png', 1600, 1000, '資訊架構', '依照客群標籤 分層設計資訊架構')
+      },
+      {
+        step: 'Design',
+        title: '設計思路',
+        text: '導覽層：包含單個景點、遊記，並設計篩選功能\n畫布層：將已儲存的物件排列組合成自己的行程\n輸出回饋層：以分享作為目的，輸出檔案並分享',
+        image: img('case-01', 'thinkroad.png', 1600, 1000, '線框', '可以匯成一張電子明信片或輸出紙本')
+      }
+    ],
+
+    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
+    final: {
+      wire: img('case-01', 'before.png', 1600, 1000, '線框'),
+      ui: img('case-01', 'final.png', 1600, 1000, '完稿介面'),
+      text: '左側為原先的網站設計，右側為重新設計後的網站介面，以使用者的真實文字敘述作為核心依據，讓編排遊程變成一件期待又不怕踩雷的事。'
+    }
+  },
+
+  // ══ 第 3 筆 ══════════════════════════════════
+  {
+    // 基本資料
     slug: 'case-02',
     placeholder: true,
     title: 'Pandora in the cloud工藝筆記',
@@ -148,7 +210,7 @@ export const works: Work[] = [
     year: '2026',
     duration: '4個月',
     link: { label: '查看網站', url: 'https://skyun62.github.io/CloudBOX/' },
-    tags: ['Website', 'UX Research'],
+    tags: ['Website'],
     role: ['User Flow', 'UI Design', 'Prototype'],
     summary: '源自於對玻璃藝術的喜愛，設計一個以玻璃藝術為主題的個人線上策展網站。',
     cover: img('case-02', 'cloudboxnew.png', 1905, 1112, '潘朵拉的雲端盒子'),
@@ -193,68 +255,6 @@ export const works: Work[] = [
     }
   },
 
-  // ══ 第 3 筆 ══════════════════════════════════
-  {
-    // 基本資料
-    slug: 'case-01',
-    placeholder: true,
-    title: 'Momento郵寄遊記',
-    type: 'Website Design',
-    year: '2026',
-    duration: '3個月',
-    link: { label: '查看網站', url: 'https://www.figma.com/proto/B6lDwWeRMmmC4qgdjlGxK2/%E9%83%B5%E5%AF%84?node-id=381-1109&t=BKfOetZHQs2dQV7P-1' },
-    tags: ['Website', 'Redesign'],
-    role: ['UX Research', 'Information Architecture', 'UI Design'],
-    summary: '一款讓外國旅客在台灣旅途中記錄旅程、生成專屬明信片並寄回家鄉的個人化旅行記憶服務。',
-    cover: img('case-01', 'momento.png', 1600, 1000, '台灣好行 封面'),
-
-    // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-01', 'moto.mp4', 1600, 1000, '介面細節', '故事最後 外國賓客還是買了佳德鳳梨酥🍍看來美食還是外國人的台灣最愛！'),
-
-    // 01 專案概覽
-    overview: '',
-
-    // 02 背景
-    background: '在維運台灣好行網站的過程中，發現使用者在意遊程安排自由度、交通便利性、回憶獨特性。因此，我重新設計並改版，精準對應個人化旅行記憶服務。',
-
-    // 03 挑戰（可以增加或刪掉幾條）
-    challenges: [
-      '現有網站定位模糊，觀光性質與固定公車路線資訊混在一起',
-      '根據GA報告顯示，真實使用者為長者，最常使用的模組是公車時刻表，不過使用網頁查找公車實屬不易',
-      '網站功能包含多語系，維運過程中仰賴人力維護，外國旅客時常看見缺漏資訊'
-    ],
-
-    // 04 負責內容（可以增加或刪掉幾條）
-    responsibilities: [
-      '實際去到台灣好行展覽地點，觀察使用者在現場的行為，並進行訪談與問卷調查',
-      '將使用者的需求與痛點整理成資訊架構，並設計使用者流程與線框',
-    
-    ],
-
-    // 05 過程（每一步一段文字＋一張圖，可以增加或刪掉步驟）
-    process: [
-      {
-        step: 'Define',
-        title: '捨棄客群兼融性，打造精準個人化旅程',
-        text: '設計重點原則為補足現有的客群需求，將TA重新定調為初次來訪的外國旅客，捨棄「客群兼容性」，將核心功能提取出來並放大優勢。\n將公車站點等功能與安排行程分開，設計思路分為桌機版本與手機版本。',
-        image: img('case-01', 'define.png', 1600, 1000, '資訊架構', '依照客群標籤 分層設計資訊架構')
-      },
-      {
-        step: 'Design',
-        title: '設計思路',
-        text: '導覽層：包含單個景點、遊記，並設計篩選功能\n畫布層：將已儲存的物件排列組合成自己的行程\n輸出回饋層：以分享作為目的，輸出檔案並分享',
-        image: img('case-01', 'thinkroad.png', 1600, 1000, '線框', '【圖片下方的說明】')
-      }
-    ],
-
-    // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
-    final: {
-      wire: img('case-01', 'before.png', 1600, 1000, '線框'),
-      ui: img('case-01', 'final.png', 1600, 1000, '完稿介面'),
-      text: '左側為原先的網站設計，右側為重新設計後的網站介面，以使用者的真實文字敘述作為核心依據，讓編排遊程變成一件期待又不怕踩雷的事。'
-    }
-  },
-
   // ══ 第 4 筆 ══════════════════════════════════
   {
     // 基本資料
@@ -265,7 +265,7 @@ export const works: Work[] = [
     year: '2026',
     duration: '4個月',
     link: { label: '查看網站', url: 'https://skyun62.github.io/CloudBOX/' },
-    tags: ['UX Research', 'Redesign'],
+    tags: ['Website'],
     role: ['Heuristic Review', 'Usability Testing', 'UX Improvement'],
     summary: '放一個既有產品優化或體驗健檢案例。',
     cover: img('ux-audit', 'cover.svg', 1200, 1200, 'UX Audit 封面'),
@@ -326,7 +326,7 @@ export const works: Work[] = [
     year: '2025',
     duration: '8個月',
     link: { label: '此專案涉及專案機敏資料 恕不公開展示', url: 'https://skyun62.github.io/my-portfolio/' },
-    tags: ['Website'],
+    tags: ['System'],
     role: ['PM', 'UIUX'],
     summary: '參與深度需求挖掘與系統架構定義，針對不同行政層級設計「權限分流機制」，確保流程嚴謹且操作直覺。',
     cover: img('case-05', 'weifuboo1.jpg', 1600, 1000, '【案例 05 名稱】 封面'),
@@ -382,18 +382,18 @@ export const works: Work[] = [
     // 基本資料
     slug: 'case-06',
     placeholder: true,
-    title: '文資導覽系統',
+    title: '文資導覽系統APP',
     type: 'Web Application',
     year: '2026',
     duration: '2.5個月',
-    link: { label: '查看網站', url: 'https://skyun62.github.io/heritage-guide/' },
+    link: { label: '查看網站', url: 'https://skyun62.github.io/heritage-guide/#app-settings' },
     tags: ['App'],
     role: ['Information Architecture', 'UI Design', 'Design System'],
     summary: '原本只給公務人員使用的文資圖台，改版成 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。',
     cover: img('case-06', 'app-cover.jpg', 1600, 1200, '文資導覽 App 封面：主題遊程、景點語音導覽與我的行程三個手機畫面'),
 
     // 介面細節（顯示在 Overview 前面，可放圖片或 .mp4 影片）
-    detail: img('case-03', 'heritage-guide-web-demo.mp4', 1600, 1000, '網站操作示範影片', '展示版網站操作錄影。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」'),
+    detail: img('case-06', 'heritage-guide-app-section-4x3.mp4', 1600, 1000, '網站操作示範影片', '展示版手機操作錄影'),
 
     // 01 專案概覽
     overview: '',
@@ -414,39 +414,38 @@ export const works: Work[] = [
         step: 'Discover',
         title: '透過後台數據與真實應用程式下載區的留言 發現使用者痛點',
         text: '■ 數據分析：檢視後台10多年來的使用人數與使用者組成，確認使用者集中在公務端。\n■ 留言分析：整理 App 商店的評論，發現多數下載來自課堂要求，而不是自發使用。',
-        image: img('case-06', 'app-process-1-discover.jpg', 1600, 1200, 'App 搜尋「大稻埕」的結果，以及迪化街歷史街屋群的景點頁', '展示版 App 畫面。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
+        image: img('case-06', 'app-process-1-discover.jpg', 1600, 1200, 'App 搜尋「大稻埕」的結果，以及迪化街歷史街屋群的景點頁', '展示版 App 畫面')
       },
       {
         step: 'Define',
         title: '以旅人的動線重新規劃資訊架構',
         text: '■ Web 負責出發前的探索與行程規劃：搜尋、主題遊程、加入我的行程。\n■ App 負責現場體驗：附近文資、掃描、語音導覽，並透過 QR Code 把 Web 上規劃好的行程帶到手機。',
-        image: img('case-06', 'app-process-2-define.jpg', 1600, 1200, 'App 的主題遊程列表，以及大稻埕茶香與街屋巡禮的遊程內容', '展示版 App 畫面。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
+        image: img('case-06', 'app-process-2-define.jpg', 1600, 1200, 'App 的主題遊程列表，以及大稻埕茶香與街屋巡禮的遊程內容', '展示版 App 畫面')
       },
       {
         step: 'Design',
         title: '設計思路',
         text: '■ 從「資料工具」轉為「走讀故事」：首頁以「與百年文資展開一場步行對話」為主軸，用主題遊程取代條列式、單點式的資料查詢。\n■ 降低進入門檻：由於普羅大眾並不曉得艱澀的文物分類標準，因此把專業冷僻用語改寫為民眾聽得懂的說法，並提供中、英、日、韓四種語言。\n■ 一致且無障礙：Web 與 App 使用同一套視覺系統，並依 AA 等級的無障礙規範設計，例如動畫可以暫停、尊重系統的減少動態設定。',
-        image: img('case-06', 'app-process-3-design.jpg', 1600, 1200, 'App 的我的行程頁，以及分享行程 QR Code', '展示版 App 畫面。畫面中照片的作者與授權，見本頁最下方「圖片來源與授權」')
+        image: img('case-06', 'app-process-3-design.jpg', 1600, 1200, 'App 的我的行程頁，以及分享行程 QR Code', '展示版 App 畫面')
       }
     ],
 
     // 06 最終介面（wire＝線框、ui＝完稿，會做成左右對照）
     final: {
-      wire: img('case-03', 'historyold-4x3.png', 1600, 1200, '改版前：公務圖台的地圖搜尋頁'),
-      ui: img('case-03', 'heritage-guide-map-4x3.jpg', 1600, 1200, '改版後：Heritage-Guide 的文化資產地圖頁'),
+      wire: img('case-06', 'app-before-4x3.jpg', 1600, 1200, '改版前：文化資產導覽 App 的地圖頁'),
+      ui: img('case-06', 'app-after-4x3.jpg', 1600, 1200, '改版後：Heritage-Guide App 的附近文化資產頁'),
       text: '原先為公務人員使用的文資圖台，改版後成為 Web 與 App 串聯的文化微觀光導覽服務，讓一般旅人也能走進在地文化資產。'
     },
 
     // 圖片來源與授權（顯示在頁面最下方）
     credits: {
-      original: { label: '文化資產導覽地圖（文化部文化資產局）', url: 'https://nav.boch.gov.tw/cpl2/' }, // 改版前畫面的出處
+      original: { label: '文化資產導覽 App（文化部文化資產局）', url: 'https://apps.apple.com/tw/app/id991822465' }, // 改版前畫面的出處
       notes: [
-        '改版前畫面為上述網站的公開頁面截圖，僅供說明設計前後差異，著作權屬原權利人所有。截圖中的地圖底圖來源：內政部國土測繪中心。',
-        '改版後的網站與 App 畫面皆為展示版，景點、行程、定位與語音內容為模擬資料，非政府機關官方網站或 App。',
-        '下列照片取自 Wikimedia Commons，著作權屬各作者所有，依創用 CC 授權條款使用。照片經縮放與裁切，首頁主視覺另加深色遮罩；作者並未認可或推薦本作品。'
+        '改版前畫面為上述 App 的截圖，僅供說明設計前後差異，畫面與其中照片的著作權屬原權利人所有。截圖中的地圖底圖來源：Google 地圖。',
+        '改版後的 App 畫面為展示版，景點、行程、定位與語音內容為模擬資料，非政府機關官方 App。',
+        '下列照片取自 Wikimedia Commons，著作權屬各作者所有，依創用 CC 授權條款使用。照片經縮放與裁切；作者並未認可或推薦本作品。'
       ],
       photos: [
-        { subject: '艋舺龍山寺（首頁主視覺）', author: 'Bernard Gagnon', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Longshan_Temple,_Taipei_01.jpg' },
         { subject: '大稻埕霞海城隍廟', author: '舟集 Boattoad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:PXL_%E5%A4%A7%E7%A8%BB%E5%9F%95%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F_10_%E7%AB%8B%E9%9D%A2_%E5%A4%9C%E6%99%AF.jpg' },
         { subject: '艋舺龍山寺', author: 'Goranq', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA.jpg' },
         { subject: '臺北府城北門', author: '林先生', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:North_Gate_of_Taipei_City_and_National_Taxation_Bureau_of_Taipei_20170805.jpg' },

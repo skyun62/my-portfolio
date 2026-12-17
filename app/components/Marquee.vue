@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // 4. Marquee Text：hover 或鍵盤聚焦時暫停；減少動態時改為靜態
-withDefaults(defineProps<{ items: string[]; tone?: 'dark' | 'light'; speed?: number }>(), {
+// tone：dark 黑底、light 米白底、orange 橘底（橘底時星號會變米白）
+withDefaults(defineProps<{ items: string[]; tone?: 'dark' | 'light' | 'orange'; speed?: number }>(), {
   tone: 'dark', speed: 38
 })
 </script>

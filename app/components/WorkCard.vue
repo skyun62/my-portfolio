@@ -13,7 +13,7 @@ defineProps<{ work: Work; index: number; eager?: boolean }>()
           :loading="eager ? 'eager' : 'lazy'" decoding="async"
         >
         <span class="wk__view label" aria-hidden="true">View project →</span>
-        <span v-if="work.placeholder" class="wk__ph ph-badge">Placeholder</span>
+        <span v-if="work.tags.length" class="wk__ph ph-badge">{{ work.tags.join(' / ') }}</span>
       </div>
       <div class="wk__meta">
         <span class="wk__no label">{{ String(index + 1).padStart(2, '0') }}</span>

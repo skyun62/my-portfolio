@@ -238,3 +238,33 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ─────────────────────────────────────────────
+   About 區塊共用：深色外框面板＋「缺角卡片」
+   ───────────────────────────────────────────── */
+/* 深色面板：圓角大外框，放在米白頁面裡 */
+.panel { border-radius: clamp(20px, 2.4vw, 36px); padding: clamp(28px, 4vw, 64px) clamp(16px, 3vw, 48px); overflow: hidden; }
+
+/* 缺角卡片：右上角被咬掉一塊，像資料夾分頁
+   卡片本身是米白色；缺角的顏色用 --c-bg（放在哪個面板上，就跟那個面板同色） */
+.notch {
+  --notch-r: 18px; --notch-h: 38px; --notch-w: 52%;
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--warm-white); color: var(--charcoal); border-radius: var(--notch-r);
+  padding: calc(var(--notch-h) + 8px) 18px 18px;
+}
+.notch::before { /* 被咬掉的那塊 */
+  content: ''; position: absolute; top: 0; right: 0; width: var(--notch-w); height: var(--notch-h);
+  background: var(--c-bg); border-bottom-left-radius: var(--notch-r);
+}
+.notch::after { /* 缺角下方，讓卡片右上角也是圓的 */
+  content: ''; position: absolute; top: var(--notch-h); right: 0; width: var(--notch-r); height: var(--notch-r);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--notch-r) - 0.5px), var(--c-bg) var(--notch-r));
+}
+.notch__c { /* 缺角左邊，讓高的那一側右上角也是圓的 */
+  position: absolute; top: 0; right: var(--notch-w); width: var(--notch-r); height: var(--notch-r);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--notch-r) - 0.5px), var(--c-bg) var(--notch-r));
+  pointer-events: none;
+}
+.notch__k { position: absolute; left: 16px; top: 8px; font-family: var(--font-label); font-size: 24px; font-weight: 500; line-height: 1; letter-spacing: 0; }
+.notch--orange { background: var(--signal-orange); }

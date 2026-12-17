@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // ─────────────────────────────────────────────
 // 起司概念：設計就像起司，從新鮮到熟成，每一步都需要時間
-// 換照片：把照片放到 public/process/，改下面的 img 路徑（建議直式 4:5，例如 1200×1500）
+// 換照片：把照片放到 public/process/，改下面的 img 路徑（建議正方形，例如 1000×1000）
 // 起司名稱和比喻（cheese / cheeseZh / metaphor）都可以自由改
 // ─────────────────────────────────────────────
 const steps = [
@@ -33,16 +33,15 @@ const steps = [
   <section class="section proc theme-dark tex-noise" aria-labelledby="proc-title">
     <div class="wrap">
       <header class="proc__head">
-        <p class="sec-head__no label">Working Process</p>
         <h2 id="proc-title" class="sec-title display">From cheese<br>to <span class="proc__outline">cheese</span>cake<span class="accent">.</span></h2>
-        <p class="proc__lead zh">好的設計跟起司一樣，需要時間熟成。<br>四種起司一步步加進去，最後烤成一塊完整的蛋糕——那就是你的產品。</p>
+        <p class="proc__lead zh">好的設計跟起司一樣，需要時間熟成。</p>
       </header>
 
       <ol class="proc__steps">
         <li v-for="(s, i) in steps" :key="s.n" v-reveal="i * 90" class="proc__step" :style="{ '--i': i }">
           <figure class="proc__cheese">
             <span class="proc__photo tex-grain-img" :class="{ 'proc__photo--fog': 'fog' in s && s.fog }">
-              <img :src="asset(s.img)" width="1200" height="1500" :alt="`${s.cheeseZh}（${s.t} 階段的起司照片）`" loading="lazy" decoding="async">
+              <img :src="asset(s.img)" width="1000" height="1000" :alt="`${s.cheeseZh}（${s.t} 階段的起司照片）`" loading="lazy" decoding="async">
               <span v-if="'fog' in s && s.fog" class="proc__mist" aria-hidden="true" />
             </span>
             <figcaption class="proc__tag label">{{ s.cheese }}</figcaption>
@@ -50,8 +49,6 @@ const steps = [
           <span class="proc__n display tex-print" aria-hidden="true">{{ s.n }}</span>
           <h3 class="proc__t display"><span class="sr-only">{{ s.n }} / </span>{{ s.t }}</h3>
           <p class="proc__d zh">{{ s.d }}</p>
-          <p class="proc__meta zh"><span class="proc__cz">{{ s.cheeseZh }}</span>{{ s.metaphor }}</p>
-          <p class="proc__note label">{{ s.note }}</p>
         </li>
       </ol>
     </div>
@@ -61,7 +58,7 @@ const steps = [
 <style scoped>
 .proc__lead { color: var(--c-muted); font-size: 15px; max-width: 30em; }
 .proc__cheese { position: relative; margin: 0 0 6px; }
-.proc__photo { display: block; aspect-ratio: 4 / 5; }
+.proc__photo { display: block; aspect-ratio: 1 / 1; } /* 正方形 */
 .proc__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
 .proc__step:hover .proc__photo img { transform: scale(1.04); }
 /* 霧化：圖片模糊＋一層淡淡的霧 */
@@ -77,8 +74,6 @@ const steps = [
   position: absolute; right: 10px; top: 10px; z-index: 2;
   background: var(--c-accent); color: var(--c-on-accent); padding: 3px 8px; font-size: 10px;
 }
-.proc__meta { font-size: 14px; color: var(--c-muted); border-left: 2px solid var(--c-accent); padding-left: 10px; }
-.proc__cz { display: block; color: var(--c-fg); font-weight: 700; margin-bottom: 2px; }
 
 .proc { overflow: hidden; }
 .proc__head { margin-bottom: 88px; display: grid; gap: 18px; }
@@ -94,7 +89,6 @@ const steps = [
 }
 .proc__t { font-size: clamp(20px, 1.9vw, 28px); }
 .proc__d { font-size: 16px; color: var(--c-fg); }
-.proc__note { color: var(--c-muted); font-size: 11px; }
 @media (max-width: 900px) {
   .proc__steps { grid-template-columns: 1fr 1fr; }
   .proc__step { margin-top: calc(var(--i) * 0px); }

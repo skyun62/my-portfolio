@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { site, igUrl, mailto } from '~/data/site'
 // Section 07 — Contact：大面積橘紅 CTA（首頁與作品內頁共用）
-withDefaults(defineProps<{ no?: string }>(), { no: '' }) // 想顯示編號就傳 no="07"
+withDefaults(defineProps<{ no?: string; hideLabel?: boolean }>(), { no: '', hideLabel: false }) // 想顯示編號就傳 no="07"；hide-label 會隱藏「Contact」小副標（首頁用）
 </script>
 
 <template>
   <section class="ct theme-orange" aria-labelledby="ct-title">
     <div class="ct__dots tex-halftone" aria-hidden="true" />
     <div class="wrap">
-      <p class="sec-head__no label"><span v-if="no" class="sec-num tex-print">{{ no }}</span>Contact</p>
-      <h2 id="ct-title" class="ct__title display tex-print">Lost your cheese?<br><span class="ct__real">Let's find it together.</span></h2>
+      <p v-if="!hideLabel" class="sec-head__no label"><span v-if="no" class="sec-num tex-print">{{ no }}</span>Contact</p>
+      <h2 id="ct-title" class="ct__title display tex-print">Where is your cheese?<br><span class="ct__real">Let's find it together.</span></h2>
 
       <ul class="ct__rows">
         <li>
@@ -35,9 +35,9 @@ withDefaults(defineProps<{ no?: string }>(), { no: '' }) // 想顯示編號就�
         </li>
       </ul>
 
-      <!-- 一片小蛋糕：放你的蛋糕照片或插畫（public/cake.svg → 換成 cake.jpg 後改這裡） -->
+      <!-- 一片小蛋糕：放你的蛋糕照片或插畫（目前用 public/process/p1.png，和 Working Process 01 Discover 同一張） -->
       <figure class="ct__cake">
-        <span class="ct__cake-img tex-grain-img"><img :src="asset('/cake.svg')" width="600" height="600" alt="一片起司蛋糕" loading="lazy" decoding="async"></span>
+        <span class="ct__cake-img tex-grain-img"><img :src="asset('/process/p1.png')" width="1200" height="1500" alt="瑞可塔新鮮起司" loading="lazy" decoding="async"></span>
         <figcaption>
           <span class="label">A slice before we start</span>
           <span class="zh">就算只有初步想法，也沒關係，先吃一小片蛋糕，來聊聊吧！</span>
