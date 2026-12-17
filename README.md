@@ -77,18 +77,6 @@ git commit -m "更新內容"
 git push origin main
 ```
 
-### 內容要改哪裡
-
-| 檔案 | 內容 |
-| --- | --- |
-| `app/data/site.ts` | 品牌名稱、聯絡方式、網址、服務方案與分層、得獎經歷、In the news 卡片 |
-| `app/data/works.ts` | 作品案例 |
-| `app/pages/about.vue` | 關於我頁的文字與版面 |
-| `app/components/AboutBlock.vue` | 首頁 About me 區塊 |
-| `app/components/ProcessTimeline.vue` | 合作流程的四種起司 |
-| `app/assets/css/main.css` | 顏色、字型等 Design Tokens |
-| `public/` | 照片與圖片（`me.jpg`、`me-2.jpg`、作品圖、起司圖等） |
-
 ---
 
 © 2026 Cloudstudio · Baked in Taiwan
