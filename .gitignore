@@ -7,3 +7,6 @@ node_modules
 dist
 .env
 *.log
+
+# Claude 產生的預覽截圖，不要推上 GitHub
+Claude outputs/

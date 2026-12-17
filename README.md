@@ -1,8 +1,64 @@
-# YOUR NAME — Portfolio（THE EXPERIMENTAL DESIGNER）
+# Cloudstudio — SKY 天雲的 UI/UX 作品集
 
-Nuxt 4 + Vue 3。只用到 Nuxt 本身，沒有額外的動畫或 UI 套件。
+> **Find your cheese.** 找到熱愛的、追求的，每一個想法，都有機會成為獨一無二的作品。
 
-## 第一次執行
+🔗 **網站：https://skyun62.github.io/my-portfolio/**
+
+---
+
+## 關於我
+
+我是天雲（SKY），一位在台灣的獨立 UI/UX 設計師，也是一個長期主義者。我相信好的設計不該停在「完成與交付」，而是像複利一樣，在每一次累積裡延續影響力。
+
+在政府標案公司做了近三年的系統建置與功能擴充，看過很多功能順利交付，卻沒有真正回應使用者需求的專案。很多時候，客戶和真正的使用者並不是同一群人。這也是我從 PM 走向 UX 的原因：先弄清楚「誰在用、為什麼用」，再決定畫面長什麼樣子。
+
+## 我能做什麼
+
+| 層級 | 內容 |
+| --- | --- |
+| **核心服務**（我主導） | 網站健檢、需求探索與策略規劃、資訊架構、Wireframe、UI 設計與 Prototype |
+| **延伸服務**（我也能接著做） | 前端開發（Vue / Nuxt）、RWD、測試與部署上線、上線後維運優化 |
+| **協作服務**（和夥伴一起） | 後端系統、資料庫、複雜 API：由我規劃需求與流程，工程交給合作的後端夥伴 |
+
+## 得獎經歷
+
+2022 年和團隊 **HERMON**（中草藥新興品牌）參加多場創新創業競賽。我擔任產品主企劃（PM），負責產品概念發想與設計、廠商接洽、評審答辯與資金處理。
+
+- 中國醫大創意創新創生競賽｜永續智慧創新組 **冠軍**
+- HSH 花蓮縣創新創業競賽｜指定題組 **銀獎**
+- 全國 SDGs 創新創意競賽｜創新產品組 **季軍**
+- 第二屆台灣尤努斯創新獎｜社會組 **佳作**
+- 第十七屆戰國策全國創新創業競賽｜創新服務組 **佳作**
+- 雲科大 START UP IDF 創新創業輔導徵選計畫｜實踐組 **入選**
+- NTUE 校園創業競賽｜**潛力獎**
+
+## 聯絡我
+
+- Email：skyhuschi@gmail.com
+- Instagram：[@cloud62studio](https://www.instagram.com/cloud62studio/)
+- 或到網站的 [Contact](https://skyun62.github.io/my-portfolio/contact) 頁，玩一場「黑暗迷宮找起司」，順便把需求告訴我 🐭🧀
+
+---
+
+## 關於這個網站
+
+整個網站以《誰搬走了我的乳酪？》為概念：起司會移動，設計要跟著使用者的需求一起改變。從配色、文案到互動（起司格子牆、合作流程的四種起司、聯絡頁的迷宮遊戲），都圍繞著「找到你的起司」。
+
+| 頁面 | 內容 |
+| --- | --- |
+| `/` 首頁 | Design cases、About me、主視覺、起司格子牆、合作流程、Contact |
+| `/works` | 作品總覽與案例內頁 |
+| `/services` | 服務方案（核心／延伸／協作三層） |
+| `/about` | 關於我、得獎與報導（In the news）、設計理念、Toolkit |
+| `/contact` | 迷宮遊戲＋接案詢問表單 |
+
+### 技術
+
+- **Nuxt 4 + Vue 3**，靜態輸出，沒有額外的 UI 或動畫套件
+- **GitHub Pages** 部署（GitHub Actions 自動建置）
+- 支援 RWD、鍵盤操作與「減少動態」設定
+
+### 在本機執行
 
 ```bash
 npm install
@@ -11,84 +67,28 @@ npm run dev
 
 打開 http://localhost:3000
 
-## 要改的地方
+### 部署
+
+推到 `main` 分支後，GitHub Actions（`.github/workflows/deploy.yml`）會自動建置並發佈到 GitHub Pages。
+
+```bash
+git add -A
+git commit -m "更新內容"
+git push origin main
+```
+
+### 內容要改哪裡
 
 | 檔案 | 內容 |
 | --- | --- |
-| `app/data/site.ts` | 品牌名稱、Email、Instagram、上線網址、服務項目、技能標籤 |
-| `app/data/works.ts` | 作品資料（目前 4 筆都是範本，文字是「該寫什麼」的提示） |
-| `public/works/<slug>/` | 作品圖片（目前是示意圖，換成同名檔案即可） |
-| `public/portrait.svg` | 個人照片（換成 .jpg 後，搜尋 `portrait.svg` 改路徑） |
-| `public/og.png` | 分享到社群時的預覽圖（1200×630） |
-| `app/pages/about.vue` | 關於我完整頁的文字 |
+| `app/data/site.ts` | 品牌名稱、聯絡方式、網址、服務方案與分層、得獎經歷、In the news 卡片 |
+| `app/data/works.ts` | 作品案例 |
+| `app/pages/about.vue` | 關於我頁的文字與版面 |
+| `app/components/AboutBlock.vue` | 首頁 About me 區塊 |
+| `app/components/ProcessTimeline.vue` | 合作流程的四種起司 |
 | `app/assets/css/main.css` | 顏色、字型等 Design Tokens |
+| `public/` | 照片與圖片（`me.jpg`、`me-2.jpg`、作品圖、起司圖等） |
 
-作品資料裡的 `placeholder: true` 改成 `false`，頁面上的 PLACEHOLDER 標記就會消失。
+---
 
-## 色彩與質感系統
-
-色碼與質感素材只寫在 `app/assets/css/main.css` 的 `:root`。元件只用語意化變數（`--c-bg`、`--c-fg`、`--c-muted`、`--c-rule`、`--c-accent` 等）。
-
-區塊加上 `theme-dark`、`theme-light` 或 `theme-orange`，就會整組切換背景、文字、邊框與互動色。首頁節奏：
-
-Hero 深 → Introduction 淺 → Services 深 → Works 深 →（淺色跑馬燈）→ Process 深 → About 淺 → Contact 橘 → Footer 深
-
-質感 class（只用在指定元件，不要全站套用）：
-
-| class | 用途 |
-| --- | --- |
-| `tex-noise` | 深色背景的雜訊 |
-| `tex-grain-img` | 作品封面與照片的底片顆粒 |
-| `tex-halftone` | 橘色區塊的網點圖形 |
-| `tex-print` | 巨大裝飾字的印刷磨損（不要用在內文） |
-
-## Logo 與小蛋糕
-
-- 導覽列 logo：`public/logo.svg`（目前是起司蛋糕＋雲朵的示意圖），換成你的 logo 檔即可
-- Contact 區塊的一片小蛋糕：`public/cake.svg`，換成你的照片或插畫（正方形），檔名不同時改 `app/components/ContactFooter.vue`
-- 首頁主視覺的起司格子牆：6 格對應 6 個方案。起司圖片放 `public/hero-grid/`，在 `app/data/site.ts` 的 `services` 改 `tile`（圖片路徑，建議去背 PNG / WebP）和 `tone`（底色）；換位速度改 `app/components/HeroGrid.vue` 的 `SWAP_EVERY`
-- 右下角懸浮的旋轉起司：`public/cheese-badge.svg`，換成你的起司圖片（正方形，例如 800×800，會自動裁成圓形並旋轉）。出現在哪些頁面、滑多少才出現，改 `app/components/FloatingBadge.vue` 最上面的 `SHOW_ON`、`SHOW_AFTER`
-- 分享預覽圖：`public/og.png`（1200×630）
-
-## 起司概念（服務方案）
-
-服務方案 01–03 各對應一種起司：Emmental（UX Strategy）、Camembert（Digital Design）、Cheddar（Product Experience）。
-
-- 照片：放到 `public/services/`，在 `app/data/site.ts` 的 `services` 裡改 `img` 路徑（建議直式 4:5）
-- 起司名稱與比喻：同一處的 `cheese`、`cheeseZh`、`metaphor`
-
-## 起司概念（合作流程）
-
-首頁的合作流程 01–04 各對應一種起司，從新鮮到熟成：Ricotta → Brie → Gouda → Parmigiano。
-
-- 照片：放到 `public/process/`，在 `app/components/ProcessTimeline.vue` 的 `steps` 裡改 `img` 路徑（建議直式 4:5，例如 1200×1500）
-- 起司名稱與比喻文字：同一個 `steps` 裡的 `cheese`、`cheeseZh`、`metaphor`
-
-## 頁面
-
-- `/` 首頁（Hero、Introduction、Services、Selected Works、Process、About、Contact、Footer）
-- `/works` 作品總覽（可依類型篩選）
-- `/works/<slug>` 作品內頁
-- `/about` 關於我
-- `/contact` 聯絡與接案詢問（表單會打開使用者的郵件 App，不需要後端）
-
-## 可以刪除的舊檔案
-
-以下是上一版網站留下的檔案，新版已不再使用（內容已清空），可以直接刪除：
-
-- `app/components/GridOverlay.vue`
-- `app/components/RoomCurtain.vue`
-- `app/components/ServiceMarquee.vue`
-- `app/components/WorkArt.vue`
-- `app/utils/art.ts`
-- `app/utils/fx.ts`
-- `app/plugins/motion.client.ts`
-- `app/router.options.ts`
-
-## 上線
-
-```bash
-npm run generate
-```
-
-把 `.output/public` 上傳到 Vercel、Netlify 或 Cloudflare Pages。上線前記得把 `site.ts` 的 `url` 改成正式網址。
+© 2026 Cloudstudio · Baked in Taiwan
