@@ -71,8 +71,8 @@ usePageSeo({
 
 const beliefs = [
   { n: '01', t: 'Notice the move.', d: '起司不會一直待在原地，所以越早察覺需求的變化，越不用大改。' },
-  { n: '02', t: 'Follow the path.', d: '在迷宮裡，用研究和原型一步步找路，就算慢一點，也沒關係。' },
-  { n: '03', t: 'Enjoy the new cheese.', d: '改變不可怕，新的起司如果更好？' }
+  { n: '02', t: 'Follow the path.', d: '在迷宮裡，善用科技、資源、研究、原型一步步找最適合的路。' },
+  { n: '03', t: 'Keep exploring..', d: '改變不可怕，新的起司如果更好？' }
 ]
 const toolkit = [
   { k: 'Research', v: ['使用者訪談', '可用性測試', 'UIUX設計'] },
@@ -102,9 +102,9 @@ const toolkit = [
           <strong>{{ site.role }}.</strong>
         </p>
         <div class="zh about__zh">
-          <p>HI，我是天雲，是一個長期主義者，相信好的設計不應該只停留在完成與交付。就像複利，真正有價值的事物，往往不是在某個瞬間創造巨大成果，而是在每一次累積中，延續影響力。</p>
-          <p>在政府標案公司開發近三年的系統建置與功能擴充，看過許多功能順利交付，卻不一定真正回應使用者需求的專案。</p>
-          <p>很多時候，客戶與真正的使用者，不一定同一群人。</p>
+          <p>HI，我是天雲，相信好的設計不應該只停留在完成與交付。就像複利，真正有價值的事物，往往不是在某個瞬間創造巨大成果，而是在每一次累積中，延續影響力。</p>
+          <p>近三年參與政府專案與系統建置，從 PM 到 UX/UI 設計，我逐漸體會到：客戶與真正的使用者不一定相同，而設計的價值，在於找到值得解決的問題，並將想法轉化為有意義的體驗。</p>
+          <p>我相信，好的設計始於理解，成於持續探索。</p>
           
         </div>
 
@@ -136,7 +136,7 @@ const toolkit = [
               </li>
               <li class="notch notch--orange ap__card ap__card--cta">
                 <span class="notch__c" aria-hidden="true" />
-                <p class="zh ap__card-t">還有更多獎項和專案經歷，見面時慢慢聊。</p>
+                <p class="zh ap__card-t">其他獎項和專案經歷<br>見面時慢慢聊</p>
                 <NuxtLink to="/contact" class="label ap__read">Say hello <span aria-hidden="true">→</span></NuxtLink>
               </li>
             </ul>
