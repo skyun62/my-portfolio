@@ -9,6 +9,7 @@
 //   img(slug, '檔名', 寬, 高, '圖片說明', '圖片下方的小字（可省略）')
 // - tags 只能用 'Website'、'System'、'App'
 // - 內容寫好後把 placeholder 改成 false，頁面上的「PLACEHOLDER」標記就會消失
+// - 想暫時隱藏某一筆：加上 hidden: true，網站上就不會出現（刪掉這行或改成 false 就會再顯示）
 // - 這裡的順序就是網站上顯示的順序
 // - 文字要換行時，在想換行的地方打 \n（例如 '第一行\n第二行'），空一行就打 \n\n
 //   summary、overview、background、challenges、process 的 text、final 的 text 都可以這樣換行
@@ -27,6 +28,7 @@ export interface Credits { original?: { label: string; url: string }; notes: str
 export interface Work {
   slug: string
   placeholder: boolean
+  hidden?: boolean // true＝暫時不在網站上顯示
   title: string
   type: string
   year: string
@@ -52,7 +54,7 @@ const img = (slug: string, file: string, w: number, h: number, alt: string, capt
   src: `/works/${slug}/${file}`, w, h, alt, caption
 })
 
-export const works: Work[] = [
+const allWorks: Work[] = [
   // ══ 第 1 筆 ══════════════════════════════════
   {
     // 基本資料
@@ -260,6 +262,7 @@ export const works: Work[] = [
     // 基本資料
     slug: 'ux-audit',
     placeholder: true,
+    hidden: true, // 內容還沒寫好，先隱藏；完成後刪掉這行
     title: '燈飾家具行',
     type: 'Product Optimization',
     year: '2026',
@@ -461,5 +464,8 @@ export const works: Work[] = [
     }
   }
 ]
+
+// 網站上實際顯示的作品（hidden: true 的會被排除）
+export const works: Work[] = allWorks.filter((w) => !w.hidden)
 
 export const getWork = (slug: string) => works.find((w) => w.slug === slug)
